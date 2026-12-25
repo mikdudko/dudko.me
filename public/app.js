@@ -6,38 +6,8 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const mailto = (subject, body) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-  // Analytics (Umami, loaded by its own script tag; a no-op when it's blocked or not loaded).
-  // Links and buttons opt in with data-track="event-name" plus data-track-<prop>="value";
-  // events that need values known only at click time call track() directly below.
-  // Every event carries the page language, so EN and RU can be compared on one event.
-  const track = (name, data) => {
-    try {
-      if (window.umami) window.umami.track(name, { lang: document.documentElement.lang, ...data });
-    } catch (e) {}
-  };
-  // Track something once per visit: some controls get used dozens of times and every event counts against the plan.
-  const tracked = new Set();
-  const trackOnce = (name, data) => {
-    if (tracked.has(name)) return;
-    tracked.add(name);
-    track(name, data);
-  };
-  document.addEventListener('click', e => {
-    const el = e.target.closest('[data-track]');
-    if (el) {
-      const data = {};
-      Object.keys(el.dataset).forEach(key => {
-        if (key.length > 5 && key.startsWith('track')) data[key.slice(5).toLowerCase()] = el.dataset[key];
-      });
-      track(el.dataset.track, data);
-      return;
-    }
-    // Safety net for links nobody tagged: anything leaving the site still shows up, by destination.
-    const a = e.target.closest('a[href]');
-    if (!a || a.protocol === 'javascript:') return;
-    if (a.protocol === 'mailto:' || a.protocol === 'tel:') track('outbound', { to: a.protocol.slice(0, -1) });
-    else if (a.host && a.host !== location.host) track('outbound', { to: a.host.replace(/^www\./, '') });
-  });
+  // What gets counted and where it goes lives in depth.js. If that's blocked, the page works and just doesn't count.
+  const { track, trackOnce } = window.visit || { track() {}, trackOnce() {} };
 
   // Copy email buttons: the label flips to its "done" text for a moment.
   const copyText = text => {
@@ -277,10 +247,7 @@
     // Snap shut first, so the next hint pops out of it again.
     stage.classList.remove('open');
     if (hint) setTimeout(() => stage.classList.add('open'), calm ? 0 : 140);
-    if (hint && !tracked.has(`hint-${hint}`)) {
-      tracked.add(`hint-${hint}`);
-      track('hint', { n: hint });
-    }
+    if (hint) trackOnce('hint', { n: hint }, `hint-${hint}`);
   });
 
   // 2 years of Nodly in 20 seconds. Building a feature always works and moves the calendar three months on;

@@ -738,6 +738,26 @@ a.c-row:hover { padding-left: 10px; color: #000; }
 .eggs a { padding: 6px 13px; border-radius: 999px; background: var(--next-yellow); color: var(--next-ink); }
 @keyframes eggIn { from { opacity: 0; transform: translate(-50%, 24px) scale(.9); } }
 
+/* The cookie question. Both answers look the same on purpose. */
+.ask { position: fixed; z-index: 52; left: 20px; bottom: 20px; width: 350px; max-height: calc(100vh - 40px); overflow-y: auto; padding: 18px; border-radius: 22px; background: var(--card); box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 22px 48px -18px rgba(0, 0, 0, .4); font-size: 14.5px; line-height: 1.45; color: var(--text); animation: askIn .4s cubic-bezier(.2, .8, .2, 1); }
+.ask[hidden] { display: none; }
+.ask details { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.ask summary { width: fit-content; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.ask details p { margin-top: 6px; }
+.ask details a { text-decoration: underline; text-underline-offset: 2px; }
+.ask-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.ask-row button { min-height: 42px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--fill); color: var(--ink); cursor: pointer; font-size: 14px; font-weight: 600; transition: background .15s ease; }
+.ask-row button:hover { background: var(--fill-hover); }
+/* Only after an answer, when the card is opened again from the footer */
+.ask-row button[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.foot-btn { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.foot-btn:hover { color: var(--ink); }
+@keyframes askIn { from { opacity: 0; transform: translateY(14px); } }
+/* Narrower than this, the card and the dock would meet, so it sits above the dock. */
+@media (max-width: 1060px) { .ask { bottom: 92px; max-height: calc(100vh - 104px); } }
+@media (max-width: 480px) { .ask { left: 12px; right: 12px; width: auto; } }
+@media (prefers-reduced-motion: reduce) { .ask { animation: none; } }
+
 /* ---------- Dock ---------- */
 .dock {
   position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 50;

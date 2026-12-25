@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=ads_click,arrow_downward,arrow_outward,edit_note,expand_more,favorite,groups,mail,notifications_active,person,person_add,photo_library,play_arrow,route,stop,waving_hand,widgets&display=block">
 <link rel="stylesheet" href="/styles.css">
+<script src="/depth.js" defer></script>
 <script src="/app.js" defer></script>
 <script async src="https://cloud.umami.is/script.js" data-website-id="1bc620e0-6fc7-48b4-adb7-c1d7dbf7d1a9" data-domains="dudko.me,www.dudko.me"></script>
 </head>
@@ -122,10 +123,10 @@
             </span>
             <span class="w-status-label">статус</span>
             <span class="w-status"><span class="pulse" aria-hidden="true"></span>строю сейчас</span>
-            <span class="w-line">голосовой AI-инструмент, который собирает настоящий фидбек от линейных команд.</span>
+            <span class="w-line">голосовой AI-инструмент, который показывает руководству, что не работает и где можно заработать больше.</span>
             <span class="w-facts">
               <span><b>стадия</b><i>скоро</i></span>
-              <span><b>для</b><i>HR и линейные команды</i></span>
+              <span><b>для</b><i>руководства</i></span>
               <span><b>команда</b><i>я + друзья</i></span>
             </span>
             <img class="w-cap" src="/assets/capsule-on-ink.svg" alt="">
@@ -197,7 +198,7 @@
             <p class="hint on">скоро <span style="white-space:nowrap">кое-что</span> будет.</p>
             <p class="hint">он спрашивает. люди просто говорят.</p>
             <p class="hint">от строителей на объекте до IT-команды.</p>
-            <p class="hint">а HR слышит, что происходит на самом деле.</p>
+            <p class="hint">а руководство видит, где деньги.</p>
             <p class="hint">название? пока не скажу :)<small>на странице спрятано ещё 5 таких. или просто <a href="#follow" data-track="follow-ride" data-track-where="hints">следи за процессом</a></small></p>
           </div>
           <button type="button" class="cap" id="cap" aria-label="Открыть: следующая подсказка"><svg viewBox="0 0 52.39 72.75" aria-hidden="true"><g class="cap-b"><path d="M12.06 45.05L21.06 63.48A16.5 16.5 0 0 0 50.72 49.02L41.73 30.58Z" fill="#fff"/><path d="M37.35 40.43L42.94 51.89" fill="none" stroke="#D3D0C8" stroke-width="4.95" stroke-linecap="round"/></g><g class="cap-spark" fill="none" stroke="#FFE500" stroke-width="2.2" stroke-linecap="round"><path d="M9 42.5L3.5 45.2M43.4 30.2L48.9 27.5M7.4 35.6L1.3 35M45 37.1L51.1 37.7"/></g><g class="cap-a"><path d="M10.66 42.17L1.67 23.73A16.5 16.5 0 0 1 31.33 9.27L40.32 27.7Z" fill="#FFE500"/><path d="M24.28 13.62L29.87 25.09" fill="none" stroke="#fff" stroke-width="4.95" stroke-linecap="round"/></g></svg></button>
@@ -208,11 +209,11 @@
             <span class="a-status"><span class="pulse" aria-hidden="true"></span>строю сейчас</span>
           </div>
           <h3 class="a-name">голосовой AI-инструмент</h3>
-          <p class="a-line">голосовой AI-инструмент, который собирает настоящий фидбек от линейных команд.</p>
-          <p class="a-desc">строители на объекте или IT-команда, которую HR хочет понять лучше. люди просто говорят, а AI превращает это в честный фидбек. мы строим это прямо сейчас, так что подпишись, если хочешь увидеть это раньше всех.</p>
+          <p class="a-line">голосовой AI-инструмент, который показывает руководству, что не работает и где можно заработать больше.</p>
+          <p class="a-desc">те, кто делает работу, обычно и так всё знают: строители на объекте или IT-команда. они просто говорят, а AI превращает это в честную картину для руководства. мы строим это прямо сейчас, так что подпишись, если хочешь увидеть это раньше всех.</p>
           <div class="a-facts">
             <div><b>стадия</b><span>скоро</span></div>
-            <div><b>для</b><span>HR и линейные команды</span></div>
+            <div><b>для</b><span>руководства</span></div>
             <div><b>команда</b><span>я + друзья</span></div>
           </div>
           <div class="a-cta cta-voice" id="test">
@@ -239,7 +240,7 @@
         <div class="a-block ruled">
           <div class="label">что я сейчас проверяю</div>
           <ol class="a-points">
-            <li data-n="01">это реальная боль для HR?</li>
+            <li data-n="01">это реальная боль для руководства?</li>
             <li data-n="02">будут ли линейные сотрудники честно говорить с AI?</li>
             <li data-n="03">какие компании попробуют это первыми?</li>
           </ol>
@@ -637,12 +638,22 @@
   </div>
   <footer class="footer">
     <span>Николай Дудко · Варшава · 2026</span>
+    <button type="button" class="foot-btn" id="ask-again">cookies</button>
     <span>этот сайт - тоже MVP. <button type="button" class="egg" data-egg="5" aria-label="Спрятанная капсула. Подобрать"><img src="/assets/capsule.svg" alt=""></button></span>
   </footer>
 </section>
 </main>
 
 <div class="eggs" id="eggs" role="status" hidden data-more="{n} из {total}. ищи дальше" data-all="все {total}! пора выпить кофе"><img src="/assets/capsule-on-ink.svg" alt=""><span id="eggs-text"></span><a href="#pitch-form" id="eggs-go" data-track="eggs-coffee" hidden>давай</a></div>
+
+<div class="ask" id="ask" role="region" aria-label="cookies" hidden>
+  <p>можно посчитать твой визит в Google Analytics? он ставит cookies и показывает мне, что здесь нравится людям. если нет, всё будет работать так же.</p>
+  <details><summary>что именно?</summary><p>если да: какие части страницы ты видишь и нажимаешь, сколько времени здесь проводишь, откуда переход, страна и тип устройства. Google хранит это 14 месяцев, а cookies живут до 13. никакой рекламы и ничего из того, что ты пишешь (<a href="https://policies.google.com/technologies/partner-sites?hl=ru" target="_blank" rel="noopener">как Google это использует</a>). если нет: Umami всё равно считает визиты и нажатия, но без cookies. передумать можно через «cookies» внизу страницы.</p></details>
+  <div class="ask-row">
+    <button type="button" data-answer="yes">да, можно</button>
+    <button type="button" data-answer="no">нет, спасибо</button>
+  </div>
+</div>
 
 <nav class="dock" aria-label="Разделы">
   <a href="#me" data-track="dock" data-track-to="me" aria-current="true"><span class="ms" aria-hidden="true">person</span><span>я</span></a>

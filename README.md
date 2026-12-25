@@ -41,13 +41,41 @@ Text is written in small letters. Only names (people, places, companies, product
 
 ## Analytics
 
-Umami Cloud only (no cookies, so no consent banner); dashboard at cloud.umami.is. The script tag sits in the `<head>` of both pages and only runs on dudko.me and www.dudko.me, so local previews aren't counted. To leave your own visits out, run `localStorage.setItem('umami.disabled', 1)` once in each browser you use.
+`depth.js` sends the same events to two places:
+
+- **Umami Cloud** counts everyone. It sets no cookies, so there's nothing to ask. Dashboard at cloud.umami.is.
+- **Google Analytics** counts only visitors who say yes in the cookie card, because it does set cookies and in the EU that needs a yes first. So its numbers are always lower than Umami's. Property "dudko.me" in the "Nodly" account, measurement ID `G-48ZSLQDF1J`.
+
+Until someone answers, nothing from Google loads. A no, or a browser that sends Global Privacy Control, keeps it off, and "cookies" in the footer asks again. The Google tag has its own settings (Admin > Data streams > Configure tag settings, then Submit), and they win over anything written in the page: 13-month cookies, no automatic events, no user-provided data. Google signals, ads personalization and granular location are off in the property, and data is kept for 14 months. If any of that changes, change the text in the cookie card too.
+
+Both count only on dudko.me and www.dudko.me, so local previews stay out. To leave your own visits out of both, run `localStorage.setItem('umami.disabled', 1)` once in each browser you use. To watch your own events arrive in Google's DebugView, run `localStorage.setItem('md-debug', 1)`, reload and say yes in the card. The property's developer traffic filter keeps those test visits out of the reports.
+
+### How deep people look
+
+Three steps, each sent once per visit. Each one includes the ones before it, so they read as a funnel. In Google Analytics it's Explore > "how deep people go".
+
+| Event | Means |
+|---|---|
+| `depth-looked` | got past the middle of the page, or spent 30 active seconds |
+| `depth-explored` | spent at least 3 seconds in 4 of the 5 sections, or tried 2 interactive objects |
+| `depth-deep` | tried 4 objects, or 2 objects and 2 minutes, or sent a form |
+
+A second is active when the tab is in front and the visitor did something in the last 20. The nine objects are the cards, the timeline, the capsule, the game, the box of shipped things, the photos, the clicker, the hidden capsules and the fuckup log.
+
+### Events
 
 To track a click, give the element `data-track="event-name"` and, if useful, `data-track-<prop>="value"`. Events that need values known only at click time call `track()` in `app.js`; `trackOnce()` sends an event at most once per visit. Every event carries `lang=en|ru`. Untagged links that leave the site are still caught as `outbound` with `to=<host>` (or `mailto`).
 
 | Event | When | Properties |
 |---|---|---|
+| `scroll-depth` | 25, 50, 75 and 100% of the page, by the visitor's own scrolling (a shared link that opens halfway doesn't count) | `percent` |
 | `section-view` | a section reaches the middle of the screen for the first time | `section` |
+| `section-time` | 10 and 30 active seconds in a section | `section`, `seconds` |
+| `block-view` | half of a block stayed on screen for a second | `block` |
+| `object-used` | an interactive object is tried for the first time | `object`, `n` objects so far |
+| `page-leave` | they leave or switch tabs; carries only what's new since the last one, so the totals add up | `section`, `active_seconds`, `objects_used` |
+| `lead` | any form is sent | `form=test\|pitch\|follow`, `kind` |
+| `cookie-answer` | an answer in the cookie card (a no goes only to Umami) | `result=yes\|no` |
 | `dock` | a click in the bottom dock | `to` |
 | `explore` | the hero's "Explore the journey" link | |
 | `lang-switch` | the EN/RU switch | `to` |
@@ -74,13 +102,19 @@ To track a click, give the element `data-track="event-name"` and, if useful, `da
 | `copy-email`, `contact`, `social`, `nodly-link`, `project-link` | contact links, links out, and links to the Nodly card | `where`, `via`, `to` |
 | `outbound` | any other link leaving the site | `to` |
 
-Useful funnels in Umami: `section-view` (journey) → `pitch-start` → `pitch-send` (sent), and `section-view` (life) → `follow-start` → `follow-email` (sent).
+Useful funnels in Umami: `depth-looked` → `depth-explored` → `depth-deep` → `lead`, `section-view` (journey) → `pitch-start` → `pitch-send` (sent), and `section-view` (life) → `follow-start` → `follow-email` (sent).
+
+In Google the names use underscores, `lead` is `generate_lead`, and the properties are folded into the few registered there (Admin > Custom definitions): `item`, `choice`, `place`, `number`, `section`, `result`, `percent`, `seconds`, `page_lang`. The map is `DETAIL` in `depth.js`: a new property needs a line there, or its own definition. `generate_lead` and `depth_deep` are the key events.
+
+## Google Search
+
+`sitemap.xml` lists both languages and `robots.txt` points to it. A new page needs a line in the sitemap. The `google-site-verification` tag in `index.html` proves to Search Console that the site is ours, so it has to stay.
 
 ## Layout
 
 - `public/` the live site
   - `index.html` English (`/`), `ru/index.html` Russian (`/ru/`). Same markup, different text: change both together.
-  - `styles.css` and `app.js` are shared. All visible text lives in the HTML, including email subjects (`data-*` attributes). `pile.js` is the mini-game's physics.
+  - `styles.css` and `app.js` are shared. All visible text lives in the HTML, including email subjects (`data-*` attributes). `pile.js` is the mini-game's physics. `depth.js` counts visits (see Analytics) and loads before `app.js`, which works without it.
 - `src/worker.js` the form API (see Forms)
 - `drafts/` design drafts (v2 = the Apple-style artifact version, not live)
   - `linkedin/` the LinkedIn header: `header.png` to upload, `header.html` to change it. The same file draws the link previews (`public/assets/og.jpg`, `og-ru.jpg`).
