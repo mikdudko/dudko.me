@@ -48,7 +48,7 @@ Text is written in small letters. Only names (people, places, companies, product
 
 Until someone answers, nothing from Google loads. A no, or a browser that sends Global Privacy Control, keeps it off, and "cookies" in the footer asks again. The Google tag has its own settings (Admin > Data streams > Configure tag settings, then Submit), and they win over anything written in the page: 13-month cookies, no automatic events, no user-provided data. Google signals, ads personalization and granular location are off in the property, and data is kept for 14 months. If any of that changes, change the text in the cookie card too.
 
-Both count only on dudko.me and www.dudko.me, so local previews stay out. To leave your own visits out of both, run `localStorage.setItem('umami.disabled', 1)` once in each browser you use. To watch your own events arrive in Google's DebugView, run `localStorage.setItem('md-debug', 1)`, reload and say yes in the card. The property's developer traffic filter keeps those test visits out of the reports.
+Both count only on dudko.me and www.dudko.me, so local previews stay out. To leave your own visits out of both, run `localStorage.setItem('umami.disabled', 1)` once in each browser you use. To watch your own events arrive in Google's DebugView, run `localStorage.setItem('md-debug', 1)`, reload and say yes in the card. It works on a local preview too, but only in a normal browser: Google drops automated ones as bots. The property's developer traffic filter keeps those events out of the reports, apart from the page view itself.
 
 ### How deep people look
 
