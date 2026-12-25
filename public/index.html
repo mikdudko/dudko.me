@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mikalai Dudko - building Nodly in public</title>
-<meta name="description" content="Mikalai Dudko, product manager turned founder from Warsaw. Building Nodly in public: every version, every pivot and a public fuckup log.">
+<title>Mikalai Dudko - building in public</title>
+<meta name="description" content="Mikalai Dudko, product manager turned founder from Warsaw. I closed Nodly after two years, and now I'm building something new in public, with a public fuckup log.">
 <link rel="canonical" href="https://dudko.me/">
 <link rel="alternate" hreflang="en" href="https://dudko.me/">
 <link rel="alternate" hreflang="ru" href="https://dudko.me/ru/">
@@ -13,16 +13,19 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:url" content="https://dudko.me/">
-<meta property="og:title" content="Mikalai Dudko - building Nodly in public">
-<meta property="og:description" content="Product manager turned founder from Warsaw. Every version, every pivot and a public fuckup log.">
-<meta property="og:image" content="https://dudko.me/assets/mikalai.jpg">
+<meta property="og:title" content="Mikalai Dudko - building in public">
+<meta property="og:description" content="product manager turned founder from Warsaw. I closed Nodly after two years, and something new is coming.">
+<meta property="og:image" content="https://dudko.me/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="something is coming. follow the ride: dudko.me">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7f7f8">
 <link rel="icon" href="/assets/mikalai-face.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=ads_click,arrow_downward,arrow_outward,bolt,edit_note,expand_more,favorite,groups,mail,notifications_active,person,person_add,person_search,photo_library,route,waving_hand,widgets&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=ads_click,arrow_downward,arrow_outward,edit_note,expand_more,favorite,groups,mail,notifications_active,person,person_add,photo_library,play_arrow,route,stop,waving_hand,widgets&display=block">
 <link rel="stylesheet" href="/styles.css">
 <script src="/app.js" defer></script>
 <script async src="https://cloud.umami.is/script.js" data-website-id="1bc620e0-6fc7-48b4-adb7-c1d7dbf7d1a9" data-domains="dudko.me,www.dudko.me"></script>
@@ -34,36 +37,39 @@
 <section id="me" class="wrap hero">
   <header class="hero-top">
     <div class="hero-photo"><img src="/assets/mikalai.jpg" alt="Mikalai Dudko" width="1200" height="795"></div>
+    <button type="button" class="egg egg-hero" data-egg="1" aria-label="A hidden capsule. Pick it up"><img src="/assets/capsule.svg" alt=""></button>
     <div class="hero-actions">
       <nav class="lang" aria-label="Language">
-        <a href="/" hreflang="en" lang="en" data-track="lang-switch" data-track-to="en" aria-current="page">EN</a>
-        <a href="/ru/" hreflang="ru" lang="ru" data-track="lang-switch" data-track-to="ru">RU</a>
+        <a href="/" hreflang="en" lang="en" data-track="lang-switch" data-track-to="en" aria-current="page">en</a>
+        <a href="/ru/" hreflang="ru" lang="ru" data-track="lang-switch" data-track-to="ru">ru</a>
       </nav>
-      <button type="button" class="copy-top" data-track="copy-email" data-track-where="header" data-copy-email data-label="Copy email" data-done="Copied!">Copy email</button>
+      <button type="button" class="copy-top" data-track="copy-email" data-track-where="header" data-copy-email data-label="copy email" data-done="copied!">copy email</button>
     </div>
   </header>
 
-  <h1 class="hero-title">I'm <a class="li" data-track="social" data-track-to="linkedin" data-track-where="hero" href="https://www.linkedin.com/in/mikalai-dudko/" target="_blank" rel="noopener">Mikalai <img class="inline-icon" src="/assets/linkedin.svg" alt="LinkedIn" style="height:.74em;vertical-align:-.03em"></a> a product manager from Belarus <img class="inline-icon" src="/assets/cornflower.svg" alt="cornflower" style="height:.796em;vertical-align:-.058em"> building <a class="nodly" data-track="nodly-link" data-track-where="hero" href="https://nodly.app/" target="_blank" rel="noopener">Nodly <img class="inline-icon" src="/assets/nodly-logo.png" alt="Nodly logo" style="height:.74em;vertical-align:-.03em"></a> in public. Based in Warsaw <img class="inline-icon" src="/assets/mermaid.svg" alt="Warsaw mermaid" style="height:.96em;vertical-align:-.06em"> right now.</h1>
+  <h1 class="hero-title">I'm <a class="li" data-track="social" data-track-to="linkedin" data-track-where="hero" href="https://www.linkedin.com/in/mikalai-dudko/" target="_blank" rel="noopener">Mikalai <img class="inline-icon" src="/assets/linkedin.svg" alt="LinkedIn" style="height:.74em;vertical-align:-.03em"></a> a product manager from Belarus <img class="inline-icon" src="/assets/cornflower.svg" alt="cornflower" style="height:.796em;vertical-align:-.058em"> building <a class="next" data-track="next-link" data-track-where="hero" href="#next">something <span>new <img class="inline-icon" src="/assets/capsule.svg" alt="" style="height:.86em;vertical-align:-.1em"></span></a> in public. based in <span style="white-space:nowrap">Warsaw <img class="inline-icon" src="/assets/mermaid.svg" alt="Warsaw mermaid" style="height:.96em;vertical-align:-.06em"></span></h1>
 
-  <a class="explore" href="#journey" data-track="explore"><span class="explore-dot"><span class="ms" aria-hidden="true">arrow_downward</span></span>Explore the journey</a>
+  <a class="explore" href="#journey" data-track="explore"><span class="explore-dot"><span class="ms" aria-hidden="true">arrow_downward</span></span>explore the journey</a>
 
   <div class="about">
     <div class="about-col">
-      <div class="label">About</div>
+      <div class="label">about</div>
       <div class="about-text">
         <p>I'm a product manager from Warsaw.</p>
         <p>for years I was building other people's products.</p>
         <p>yes, I learned a lot. analytics, unit-economics, how to work with teams.</p>
         <p>but I always wanted to create something on my own.</p>
-        <p>so now I'm building <a class="nodly" data-track="nodly-link" data-track-where="about" href="https://nodly.app/" target="_blank" rel="noopener">Nodly <img class="inline-icon" src="/assets/nodly-logo.png" alt="Nodly logo" style="height:.86em;vertical-align:-.1em"></a> with my friends.</p>
+        <p>so we built <a class="nodly" data-track="nodly-link" data-track-where="about" href="#nodly">Nodly <img class="inline-icon" src="/assets/nodly-logo.png" alt="" style="height:.86em;vertical-align:-.1em"></a> with my friends. two years, a lot of features and no traction. in november I closed it.</p>
+        <p>and now we're building something new.</p>
         <p class="last">in public. with all the fuckups 🙂</p>
       </div>
     </div>
     <div class="facts-col">
       <dl class="facts-card">
-        <div><dt class="label">Now building</dt><dd><span class="pulse" aria-hidden="true"></span><span>AI voice tool · idea validation</span></dd></div>
-        <div><dt class="label">Based in</dt><dd>Warsaw, Poland</dd></div>
-        <div><dt class="label">Path</dt><dd>product manager → founder</dd></div>
+        <div><dt class="label">now building</dt><dd><span class="pulse" aria-hidden="true"></span><span>AI voice tool · soon</span></dd></div>
+        <div><dt class="label">just closed</dt><dd><span><a data-track="nodly-link" data-track-where="facts" href="#nodly">Nodly</a> · nov 2026</span></dd></div>
+        <div><dt class="label">based in</dt><dd><span>Warsaw, Poland<span id="warsaw-time"></span></span></dd></div>
+        <div><dt class="label">path</dt><dd>product manager → founder</dd></div>
       </dl>
     </div>
   </div>
@@ -71,46 +77,76 @@
 
 <!-- 02 Journey -->
 <section id="journey" class="wrap journey">
-  <h2 class="section-title">The journey</h2>
-  <p class="section-sub">every project I've built, from the first one to now. tap one to see the story.</p>
+  <h2 class="section-title">the journey</h2>
+  <p class="section-sub">every project I've built, from the first one to now. drag the timeline, or tap a card to see the story.</p>
+
+  <div class="widget tl" id="timeline" data-start="2024-01">
+    <div class="tl-top">
+      <div>
+        <div class="tl-month" id="tl-month" aria-hidden="true"></div>
+        <ol class="tl-story" id="tl-story">
+          <li data-at="2024-01"><span class="sr-only">jan 2024: </span>product manager. subscription apps and mobile games.</li>
+          <li data-at="2024-04"><span class="sr-only">apr 2024: </span>new job: technical product manager at Digital Turbine.</li>
+          <li data-at="2024-10"><span class="sr-only">oct 2024: </span>me and my friends start Nodly, next to the day job.</li>
+          <li data-at="2025-07"><span class="sr-only">jul 2025: </span>senior at work. and Nodly gets a new feature. and one more.</li>
+          <li data-at="2026-01"><span class="sr-only">jan 2026: </span>Nodly works, but I'm afraid to sell it. so, more features.</li>
+          <li data-at="2026-10"><span class="sr-only">oct 2026: </span>this site goes live with a fuckup log. and something new starts.</li>
+          <li data-at="2026-11"><span class="sr-only">nov 2026: </span>no market traction, so I close Nodly.</li>
+          <li data-at="2026-12"><span class="sr-only">dec 2026: </span>the new thing is on its way. follow the ride.</li>
+        </ol>
+      </div>
+      <button type="button" class="pill pill-soft pill-sm tl-play" id="tl-play" data-track="timeline-play" data-stop="stop"><span class="ms fill" aria-hidden="true">play_arrow</span><span>play the story</span></button>
+    </div>
+    <div class="tl-chart">
+      <button type="button" class="tl-lane tl-pm" data-card="pm" data-from="2024-01" data-to="2024-03" data-track="journey-open" data-track-card="pm" data-track-from="timeline" aria-pressed="false" aria-label="Product manager, before April 2024. Open the card"><span class="tl-out">product manager</span><span class="tl-bar"><span class="tl-fill"></span></span></button>
+      <button type="button" class="tl-lane tl-dt tl-open" data-card="dt" data-from="2024-04" data-track="journey-open" data-track-card="dt" data-track-from="timeline" aria-pressed="false" aria-label="Digital Turbine, April 2024 to now. Open the card"><span class="tl-bar"><span class="tl-name">Digital Turbine</span><span class="tl-fill"><span class="tl-name">Digital Turbine</span></span></span></button>
+      <button type="button" class="tl-lane tl-nodly" data-card="nodly" data-from="2024-10" data-to="2026-11" data-track="journey-open" data-track-card="nodly" data-track-from="timeline" aria-pressed="false" aria-label="Nodly, October 2024 to November 2026, closed. Open the card"><span class="tl-bar"><span class="tl-name">Nodly</span><span class="tl-fill"><span class="tl-name">Nodly</span><span class="tl-tag">closed</span></span></span></button>
+      <button type="button" class="tl-lane tl-next tl-open" data-card="voice" data-from="2026-10" data-track="journey-open" data-track-card="voice" data-track-from="timeline" aria-pressed="false" aria-label="Something new, since October 2026. Open the card"><span class="tl-out">something new</span><span class="tl-bar"><span class="tl-fill"><img class="tl-cap" src="/assets/capsule-on-ink.svg" alt=""></span></span></button>
+      <div class="tl-axis"><input type="range" class="tl-range" id="tl-range" min="0" step="1" aria-label="Move through the months"></div>
+      <div class="tl-years" id="tl-years" aria-hidden="true"><span class="tl-now">now</span></div>
+      <div class="tl-head"></div>
+      <span class="tl-note" aria-hidden="true">drag me<svg viewBox="0 0 44 24"><path d="M2 20C14 23 30 19 39 6M29 5l11-1 1 11"/></svg></span>
+      <button type="button" class="egg egg-tl" data-egg="2" aria-label="A hidden capsule. Pick it up" data-at="2025-07"><img src="/assets/capsule.svg" alt=""></button>
+    </div>
+  </div>
 
   <div class="journey-grid">
     <div class="wallet-col">
       <div class="wallet">
-        <div class="w-slot w-voice is-open" style="z-index:1">
+        <div class="w-slot w-voice is-open" data-hash="next" style="z-index:1">
           <button type="button" class="w-card" data-track="journey-open" data-track-card="voice" aria-controls="p-voice" aria-expanded="true">
             <span class="w-head">
-              <span class="glyph"><span class="g-voice"><i></i><i></i><i></i><i></i><i></i></span></span>
+              <span class="glyph"><span class="g-voice"><img src="/assets/capsule-on-ink.svg" alt=""></span></span>
               <span class="w-name">AI voice tool</span>
-              <span class="w-when"></span>
               <span class="w-open"><span class="w-open-text">open</span><span class="ms" aria-hidden="true">expand_more</span></span>
             </span>
-            <span class="w-status-label">Status</span>
+            <span class="w-status-label">status</span>
             <span class="w-status"><span class="pulse" aria-hidden="true"></span>building now</span>
             <span class="w-line">an AI voice tool that collects real feedback from frontline teams.</span>
             <span class="w-facts">
-              <span><b>Stage</b><i>idea validation</i></span>
-              <span><b>For</b><i>HR + frontline teams</i></span>
-              <span><b>Team</b><i>me + friends</i></span>
+              <span><b>stage</b><i>coming soon</i></span>
+              <span><b>for</b><i>HR + frontline teams</i></span>
+              <span><b>team</b><i>me + friends</i></span>
             </span>
+            <img class="w-cap" src="/assets/capsule-on-ink.svg" alt="">
           </button>
         </div>
-        <div class="w-slot w-nodly" style="z-index:2">
+        <div class="w-slot w-nodly" data-hash="nodly" style="z-index:2">
           <button type="button" class="w-card" data-track="journey-open" data-track-card="nodly" aria-controls="p-nodly" aria-expanded="false">
             <span class="w-head">
               <span class="glyph"><span class="g-nodly"><img src="/assets/nodly-logo.png" alt=""></span></span>
-              <span class="w-name">Nodly</span>
-              <span class="w-when">2025</span>
-              <span class="w-open"><span class="w-open-text">open</span><span class="ms" aria-hidden="true">expand_more</span></span>
+              <span class="w-name">Nodly<span class="w-closed">closed</span></span>
+              <span class="w-open"><span class="w-open-text">story</span><span class="ms" aria-hidden="true">expand_more</span></span>
             </span>
-            <span class="w-status-label">Status</span>
-            <span class="w-status"><span class="dot" aria-hidden="true"></span>validating the idea</span>
-            <span class="w-line">boost team engagement without manual work.</span>
+            <span class="w-status-label">status</span>
+            <span class="w-status">closed after 2 years</span>
+            <span class="w-line">a Slack bot for team events. it worked, but I was afraid to sell it.</span>
             <span class="w-facts">
-              <span><b>For</b><i>HR + People teams</i></span>
-              <span><b>Model</b><i>B2B, in Slack</i></span>
-              <span><b>Price</b><i>free to try</i></span>
+              <span><b>started</b><i>oct 2024</i></span>
+              <span><b>closed</b><i>nov 2026</i></span>
+              <span><b>team</b><i>me + friends</i></span>
             </span>
+            <span class="w-stamp"><b>closed</b><span>nov 2026</span></span>
           </button>
         </div>
         <div class="w-slot w-dt" style="z-index:3">
@@ -118,16 +154,16 @@
             <span class="w-head">
               <span class="glyph"><span class="g-dt"><img src="/assets/dt-mark.svg" alt=""></span></span>
               <span class="w-name">Digital Turbine</span>
-              <span class="w-when">now</span>
+              <span class="w-when">apr 2024 - now</span>
               <span class="w-open"><span class="w-open-text">open</span><span class="ms" aria-hidden="true">expand_more</span></span>
             </span>
-            <span class="w-status-label">Status</span>
+            <span class="w-status-label">status</span>
             <span class="w-status"><span class="dot" aria-hidden="true"></span>working here now</span>
             <span class="w-line">internal tools used by different teams across the company.</span>
             <span class="w-facts">
-              <span><b>Role</b><i>Senior PM</i></span>
-              <span><b>Team</b><i>App Mgmt</i></span>
-              <span><b>For</b><i>internal teams</i></span>
+              <span><b>role</b><i>senior PM</i></span>
+              <span><b>team</b><i>App Mgmt</i></span>
+              <span><b>for</b><i>internal teams</i></span>
             </span>
           </button>
         </div>
@@ -135,17 +171,17 @@
           <button type="button" class="w-card" data-track="journey-open" data-track-card="pm" aria-controls="p-pm" aria-expanded="false">
             <span class="w-head">
               <span class="glyph"><span class="g-pm"><i></i><i></i><i></i></span></span>
-              <span class="w-name">Product manager</span>
-              <span class="w-when">before</span>
+              <span class="w-name">product manager</span>
+              <span class="w-when">before apr 2024</span>
               <span class="w-open"><span class="w-open-text">open</span><span class="ms" aria-hidden="true">expand_more</span></span>
             </span>
-            <span class="w-status-label">Status</span>
+            <span class="w-status-label">status</span>
             <span class="w-status"><span class="dot" aria-hidden="true"></span>shipped</span>
             <span class="w-line">years of building different products.</span>
             <span class="w-facts">
-              <span><b>Built</b><i>subscription apps + games</i></span>
-              <span><b>Best hit</b><i>+95% ARPPU</i></span>
-              <span><b>Next</b><i>my own</i></span>
+              <span><b>built</b><i>subscription apps + games</i></span>
+              <span><b>best hit</b><i>+95% ARPPU</i></span>
+              <span><b>next</b><i>my own</i></span>
             </span>
           </button>
         </div>
@@ -155,21 +191,49 @@
 
     <div class="articles">
       <article id="p-voice" class="article">
+        <div class="stage" id="stage" data-hint="hint {n} / {total}">
+          <div class="stage-label"><span id="stage-label">tap it for a hint</span><svg viewBox="0 0 64 26" aria-hidden="true"><path d="M2 11C16 1 38 2 55 17M57 5l-1 13-13-2"/></svg></div>
+          <div class="hints" aria-live="polite">
+            <p class="hint on">something is coming.</p>
+            <p class="hint">it asks. people just talk.</p>
+            <p class="hint">from builders on a site to an IT team.</p>
+            <p class="hint">and HR hears what is really going on.</p>
+            <p class="hint">the name? not yet :)<small>5 more like this are hidden on the page. or just <a href="#follow" data-track="follow-ride" data-track-where="hints">follow the ride</a></small></p>
+          </div>
+          <button type="button" class="cap" id="cap" aria-label="Open it: the next hint"><svg viewBox="0 0 52.39 72.75" aria-hidden="true"><g class="cap-b"><path d="M12.06 45.05L21.06 63.48A16.5 16.5 0 0 0 50.72 49.02L41.73 30.58Z" fill="#fff"/><path d="M37.35 40.43L42.94 51.89" fill="none" stroke="#D3D0C8" stroke-width="4.95" stroke-linecap="round"/></g><g class="cap-spark" fill="none" stroke="#FFE500" stroke-width="2.2" stroke-linecap="round"><path d="M9 42.5L3.5 45.2M43.4 30.2L48.9 27.5M7.4 35.6L1.3 35M45 37.1L51.1 37.7"/></g><g class="cap-a"><path d="M10.66 42.17L1.67 23.73A16.5 16.5 0 0 1 31.33 9.27L40.32 27.7Z" fill="#FFE500"/><path d="M24.28 13.62L29.87 25.09" fill="none" stroke="#fff" stroke-width="4.95" stroke-linecap="round"/></g></svg></button>
+        </div>
         <div class="a-main">
           <div class="a-meta">
+            <span class="a-when">since oct 2026</span>
             <span class="a-status"><span class="pulse" aria-hidden="true"></span>building now</span>
           </div>
           <h3 class="a-name">AI voice tool</h3>
           <p class="a-line">an AI voice tool that collects real feedback from frontline teams.</p>
-          <p class="a-desc">builders on a site, or an IT team that HR wants to understand better. people just talk, and the AI turns it into honest feedback about engagement. I'm building it with my friends, and right now we're validating the idea.</p>
+          <p class="a-desc">builders on a site, or an IT team that HR wants to understand better. people just talk, and the AI turns it into honest feedback. we're building it right now, so follow the ride if you want to see it first.</p>
           <div class="a-facts">
-            <div><b>Stage</b><span>idea validation</span></div>
-            <div><b>For</b><span>HR + frontline teams</span></div>
-            <div><b>Team</b><span>me + friends</span></div>
+            <div><b>stage</b><span>coming soon</span></div>
+            <div><b>for</b><span>HR + frontline teams</span></div>
+            <div><b>team</b><span>me + friends</span></div>
           </div>
-          <div class="a-cta cta-voice">
-            <p><span class="ms fill" aria-hidden="true">person_search</span><span>we're looking for HRs and leads of frontline teams to talk to. know someone? introduce us.</span></p>
-            <a class="pill" data-track="refer-hr" href="mailto:dudko.mikalai@gmail.com?subject=HR%20intro%20for%20the%20voice%20tool">Refer an HR<span class="ms" aria-hidden="true">arrow_outward</span></a>
+          <div class="a-cta cta-voice" id="test">
+            <p><span class="ms fill" aria-hidden="true">waving_hand</span><span>want to test it before everybody else? or know someone who would?</span></p>
+            <form class="test-form" id="test-form" data-subject="I want to test it" data-subject-refer="I know someone who would test it">
+              <div class="chips" role="group" aria-label="want to test it before everybody else? or know someone who would?">
+                <button type="button" class="chip" data-kind="test" data-track="test-kind" data-track-kind="test" aria-pressed="true">I want to test it</button>
+                <button type="button" class="chip" data-kind="refer" data-track="test-kind" data-track-kind="refer" aria-pressed="false">I know someone who would</button>
+              </div>
+              <input class="field" id="test-who" placeholder="who is it? a name and what they do" aria-label="who is it? a name and what they do" hidden>
+              <div class="field-row">
+                <input id="test-contact" placeholder="your email or @telegram" aria-label="your email or @telegram" autocomplete="email">
+                <button type="submit" class="send" data-refer="introduce us" disabled>count me in</button>
+              </div>
+              <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div class="form-note" id="test-note">goes straight to my inbox. or just <a href="#follow" data-track="follow-ride" data-track-where="journey">follow the ride</a></div>
+              <div class="form-note" id="test-note-refer" hidden>I'll write to you first, so no need to share their contacts</div>
+              <div class="form-note" id="test-fail" hidden>couldn't send it from here. email me at <a id="test-mailto" data-track="test-fallback" href="mailto:dudko.mikalai@gmail.com">dudko.mikalai@gmail.com</a></div>
+            </form>
+            <div class="form-done" id="test-done" role="status" hidden>you're in! I'll write to you as soon as you can try it.</div>
+            <div class="form-done" id="test-done-refer" role="status" hidden>thank you! I'll write to you about the intro.</div>
           </div>
         </div>
         <div class="a-block ruled">
@@ -185,28 +249,49 @@
       <article id="p-nodly" class="article" hidden>
         <div class="a-main">
           <div class="a-meta">
-            <span class="a-when">2025 - now</span>
-            <span class="a-status"><span class="dot" style="background:var(--violet)" aria-hidden="true"></span>validating the idea</span>
-            <span class="a-tag">Team engagement</span>
+            <span class="a-when">oct 2024 - nov 2026</span>
+            <span class="a-status is-closed">closed</span>
+            <span class="a-tag">2 years 2 months</span>
           </div>
           <h3 class="a-name">Nodly</h3>
-          <p class="a-line">boost team engagement without manual work.</p>
-          <p class="a-desc">a Slack bot that learns what your team is into and plans real meetups around it, from pottery classes to running clubs.</p>
+          <p class="a-line">a Slack bot that planned team events, so people could actually get to know each other.</p>
+          <p class="a-desc">I got the idea during covid, and then we built it with my friends. it worked. but I was afraid to go and sell it, so we kept adding new features instead. there was no market traction, and in november I decided to stop. I'm still glad we did it.</p>
           <div class="a-facts">
-            <div><b>For</b><span>HR + People teams</span></div>
-            <div><b>Model</b><span>B2B, in Slack</span></div>
-            <div><b>Price</b><span>free to try</span></div>
-          </div>
-          <div class="a-cta cta-nodly">
-            <p><span class="ms fill" aria-hidden="true">person_search</span><span>we're looking for HRs who want to validate this idea with us and try Nodly for free in Slack.</span></p>
-            <a class="pill" data-track="try-nodly" href="https://nodly.app/" target="_blank" rel="noopener">Try it free in Slack<span class="ms" aria-hidden="true">arrow_outward</span></a>
-          </div>
-          <div class="a-links">
-            <a class="pill pill-soft" data-track="nodly-link" data-track-where="journey" href="https://nodly.app" target="_blank" rel="noopener">nodly.app<span class="ms" aria-hidden="true">arrow_outward</span></a>
+            <div><b>idea</b><span>during covid</span></div>
+            <div><b>for</b><span>HR + people teams</span></div>
+            <div><b>model</b><span>B2B, in Slack</span></div>
           </div>
         </div>
         <div class="a-block">
-          <div class="label">what teams do with Nodly</div>
+          <div class="game" id="nodly-game" data-start="2024-10" data-end="2026-11"
+               data-chips="new feature | new landing page | one more feature | new name | nicer design | bigger backlog | another feature | small redesign | last feature, I promise"
+               data-after="nice feature. still nobody buys it. | the landing page is beautiful. nobody visits it. | it can do even more now. nobody asked for it. | a better name, for sure. same traction. | so clean. so quiet. | the backlog is growing. that's growth, right? | almost ready to sell. almost. | one more month and it will be perfect."
+               data-no="not yet, it's too raw | after one more feature | maybe next month">
+            <div class="game-kicker">play it yourself</div>
+            <h4 class="game-title">2 years of Nodly in 20 seconds</h4>
+            <dl class="game-stats">
+              <div><dt>month</dt><dd id="game-month"></dd></div>
+              <div><dt>features</dt><dd id="game-features">0</dd></div>
+              <div><dt>traction</dt><dd id="game-traction" data-won="a real answer">0</dd></div>
+            </dl>
+            <div class="game-box" aria-hidden="true">
+              <div class="game-pile" id="game-pile" data-empty="the backlog is empty. for now."></div>
+              <div class="game-stamp" id="game-stamp" hidden><b>closed</b><span>nov 2026</span></div>
+            </div>
+            <div class="game-say" aria-live="polite">
+              <p id="game-say">the product works. nobody buys it yet. what do you do?</p>
+              <p id="game-lost" hidden><span class="game-n"></span> features, zero traction, closed. <b>that's exactly how I did it.</b></p>
+              <p id="game-won" hidden>you went to sell in <span class="game-m"></span>. <b>that's the whole lesson. it took me 2 years.</b></p>
+            </div>
+            <div class="game-actions">
+              <button type="button" class="game-btn game-build" id="game-build">build one more feature</button>
+              <button type="button" class="game-btn game-sell" id="game-sell">go and sell it</button>
+              <button type="button" class="game-btn game-again" id="game-again" hidden>play again</button>
+            </div>
+          </div>
+        </div>
+        <div class="a-block">
+          <div class="label">what Nodly was about</div>
           <div class="a-photos">
             <figure class="a-photo"><img src="/assets/nodly-pottery-class.jpg" alt="Pottery class" loading="lazy"><figcaption>pottery class</figcaption></figure>
             <figure class="a-photo"><img src="/assets/nodly-basketball-court.jpg" alt="Basketball" loading="lazy"><figcaption>basketball</figcaption></figure>
@@ -216,26 +301,34 @@
         <div class="a-block ruled">
           <div class="label">what I learned</div>
           <ol class="a-points">
-            <li data-n="01">iterate fast. don't build one thing for months.</li>
-            <li data-n="02">don't be afraid to step out of your comfort zone and talk to potential clients.</li>
-            <li data-n="03">build the MVP with Claude within one week.</li>
-            <li data-n="04">then go find someone who actually wants it.</li>
+            <li data-n="01">sell when you have nothing, or a super raw draft. not after two years.</li>
+            <li data-n="02">stopping is a skill too. accept the loss and move on.</li>
+            <li data-n="03">use Claude Code for development and marketing. an MVP is one week, not two years.</li>
+            <li data-n="04">the best part was my team, who trusted me and my idea.</li>
           </ol>
+        </div>
+        <div class="a-block">
+          <div class="a-cta cta-voice">
+            <p><span class="ms fill" aria-hidden="true">route</span><span>Nodly is closed, but the ride goes on.</span></p>
+            <a class="pill" data-track="next-link" data-track-where="nodly" href="#next">see what's next</a>
+          </div>
         </div>
       </article>
 
       <article id="p-dt" class="article" hidden>
         <div class="a-main">
           <div class="a-meta">
+            <span class="a-when">apr 2024 - now</span>
             <span class="a-status"><span class="dot" style="background:var(--dt-red)" aria-hidden="true"></span>working here now</span>
           </div>
           <h3 class="a-name">Digital Turbine</h3>
           <p class="a-line">internal tools used by different teams across the company.</p>
           <p class="a-desc">I'm on App Mgmt, the team that owns the App object across the whole company. Digital Turbine is a mobile growth platform: it helps apps get discovered on people's phones and make money from ads.</p>
           <div class="a-facts">
-            <div><b>Role</b><span>Senior Product Manager</span></div>
-            <div><b>Team</b><span>App Mgmt</span></div>
-            <div><b>Owns</b><span>the App object, company-wide</span></div>
+            <div><b>role</b><span>senior technical PM</span></div>
+            <div><b>senior since</b><span>jul 2025</span></div>
+            <div><b>team</b><span>App Mgmt</span></div>
+            <div><b>owns</b><span>the App object, company-wide</span></div>
           </div>
           <div class="a-links">
             <a class="pill pill-soft" data-track="project-link" data-track-to="digitalturbine" href="https://www.digitalturbine.com/" target="_blank" rel="noopener">digitalturbine.com<span class="ms" aria-hidden="true">arrow_outward</span></a>
@@ -246,16 +339,16 @@
       <article id="p-pm" class="article" hidden>
         <div class="a-main">
           <div class="a-meta">
-            <span class="a-when">before 2025</span>
+            <span class="a-when">before apr 2024</span>
             <span class="a-status"><span class="dot" style="background:var(--green)" aria-hidden="true"></span>shipped</span>
           </div>
-          <h3 class="a-name">Product manager</h3>
+          <h3 class="a-name">product manager</h3>
           <p class="a-line">years of building different products.</p>
           <p class="a-desc">subscription apps and mobile games. not perfect, but these were my first real steps as a PM: monetization, talking to users, working with teams, shipping on time.</p>
           <div class="a-facts">
-            <div><b>Built</b><span>subscription apps + games</span></div>
-            <div><b>Best hit</b><span>+95% ARPPU</span></div>
-            <div><b>Next</b><span>my own</span></div>
+            <div><b>built</b><span>subscription apps + games</span></div>
+            <div><b>best hit</b><span>+95% ARPPU</span></div>
+            <div><b>next</b><span>my own</span></div>
           </div>
           <div class="a-links">
             <a class="pill pill-soft" data-track="project-link" data-track-to="linkedin" href="https://www.linkedin.com/in/mikalai-dudko/" target="_blank" rel="noopener">LinkedIn<span class="ms" aria-hidden="true">arrow_outward</span></a>
@@ -274,13 +367,13 @@
             <div class="a-apps">
               <a class="a-app" data-track="project-link" data-track-to="fasting-app" href="https://apps.apple.com/us/app/intermittent-fasting-and-diet/id6443584386" target="_blank" rel="noopener">
                 <img src="/assets/app-fasting.png" alt="" loading="lazy">
-                <span class="a-app-text"><b>Intermittent Fasting and Diet</b><small>iOS · Health &amp; Fitness · ★ 4.7 · 5.3K ratings</small><span>a fasting tracker that lives on subscriptions. this is where I learned why people pay.</span></span>
-                <span class="a-app-view">View</span>
+                <span class="a-app-text"><b>Intermittent Fasting and Diet</b><small>iOS · health &amp; fitness · ★ 4.7 · 5.3K ratings</small><span>a fasting tracker that lives on subscriptions. this is where I learned why people pay.</span></span>
+                <span class="a-app-view">view</span>
               </a>
               <a class="a-app" data-track="project-link" data-track-to="bingo-app" href="https://play.google.com/store/apps/details?id=com.severex.bingo.lottery.number&amp;hl=en" target="_blank" rel="noopener">
                 <img src="/assets/app-bingo.png" alt="" loading="lazy">
                 <span class="a-app-text"><b>Bingo Lotto: Win Lucky Number</b><small>Android · casual game · 1M+ downloads · ★ 4.3</small><span>a casual bingo game with a million+ downloads. my crash course in what keeps players coming back.</span></span>
-                <span class="a-app-view">View</span>
+                <span class="a-app-view">view</span>
               </a>
             </div>
           </div>
@@ -290,8 +383,8 @@
 
     <div class="pitch">
       <div class="widget pitch-card">
-        <div class="pitch-title">What should I build next?</div>
-        <p class="pitch-sub">the next MVP is not decided yet. pitch me a problem, an idea or just a coffee in Warsaw.</p>
+        <div class="pitch-title">what should I build next?</div>
+        <p class="pitch-sub">one thing is already on the way. but pitch me a problem, an idea or just a coffee in Warsaw.</p>
         <form class="pitch-form" id="pitch-form" data-contact-label="Reach me at:">
           <div class="pitch-is" id="pitch-is">I want to pitch</div>
           <div class="chips" role="group" aria-labelledby="pitch-is">
@@ -303,22 +396,22 @@
           <textarea class="field" id="pitch-text" rows="3" placeholder="I waste 2 hours every week on..." aria-label="Your pitch"></textarea>
           <div class="field-row">
             <input id="pitch-contact" placeholder="your email or @telegram" aria-label="Your contact" autocomplete="email">
-            <button type="submit" class="send" disabled>Send</button>
+            <button type="submit" class="send" disabled>send</button>
           </div>
           <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-note" id="pitch-note">goes straight to my inbox. leave a contact so I can reply</div>
           <div class="pitch-fallback" id="pitch-fallback" hidden>
             <div class="form-note">couldn't send it from here. send it to dudko.mikalai@gmail.com yourself:</div>
             <div class="pitch-alt">
-              <a class="pill pill-soft pill-sm" id="pitch-mailto" href="mailto:dudko.mikalai@gmail.com" data-track="pitch-fallback" data-track-via="mailto">Email app</a>
+              <a class="pill pill-soft pill-sm" id="pitch-mailto" href="mailto:dudko.mikalai@gmail.com" data-track="pitch-fallback" data-track-via="mailto">email app</a>
               <a class="pill pill-soft pill-sm" id="pitch-gmail" href="https://mail.google.com/" target="_blank" rel="noopener" data-track="pitch-fallback" data-track-via="gmail">Gmail<span class="ms" aria-hidden="true">arrow_outward</span></a>
-              <button type="button" class="pill pill-soft pill-sm" id="pitch-copy" data-track="pitch-fallback" data-track-via="copy" data-label="Copy text" data-done="Copied!">Copy text</button>
+              <button type="button" class="pill pill-soft pill-sm" id="pitch-copy" data-track="pitch-fallback" data-track-via="copy" data-label="copy text" data-done="copied!">copy text</button>
             </div>
           </div>
         </form>
         <div class="pitch-done" id="pitch-done" hidden>
-          <div class="form-done">Sent! it's in my inbox now.</div>
-          <button type="button" class="pill pill-soft pill-sm" id="pitch-again" data-track="pitch-again">Send another</button>
+          <div class="form-done">sent! it's in my inbox now.</div>
+          <button type="button" class="pill pill-soft pill-sm" id="pitch-again" data-track="pitch-again">send another</button>
         </div>
       </div>
     </div>
@@ -327,59 +420,59 @@
 
 <!-- 03 Why I built this -->
 <section id="why" class="why">
-  <h2>Why I built this</h2>
+  <h2>why I built this</h2>
   <div class="why-text">
-    <p>Hi, I'm <img class="why-avatar" src="/assets/mikalai-face.jpg" alt=""> <a data-track="social" data-track-to="linkedin" data-track-where="why" href="https://www.linkedin.com/in/mikalai-dudko/" target="_blank" rel="noopener"><u>Mikalai</u> <img class="inline-icon" src="/assets/linkedin.svg" alt="LinkedIn" style="height:1em;vertical-align:-.15em"></a>, and I build Nodly in public.</p>
+    <p>hi, I'm <img class="why-avatar" src="/assets/mikalai-face.jpg" alt=""> <a data-track="social" data-track-to="linkedin" data-track-where="why" href="https://www.linkedin.com/in/mikalai-dudko/" target="_blank" rel="noopener"><u>Mikalai</u> <img class="inline-icon" src="/assets/linkedin.svg" alt="LinkedIn" style="height:1em;vertical-align:-.15em"></a>, and I build things in public.</p>
     <p>for a long time I was <span class="mark">afraid to show anything</span>. but the best defense is offense, so I built this site.</p>
     <p>I built it for three things:</p>
     <ol>
-      <li><b>Show the fails.</b> tell everyone about my mistakes and fuckups, and track it all in one place.</li>
-      <li><b>Fight the fear.</b> beat my own fear, and maybe inspire others to fight theirs and build something too.</li>
-      <li><b>Find my people.</b> people who also want to make something useful and cool, and have fun doing it.</li>
+      <li><b>show the fails.</b> tell everyone about my mistakes and fuckups, and track it all in one place.</li>
+      <li><b>fight the fear.</b> beat my own fear, and maybe inspire others to fight theirs and build something too.</li>
+      <li><b>find my people.</b> people who also want to make something useful and cool, and have fun doing it.</li>
     </ol>
-    <p>Oh, and with Claude and ChatGPT, it's the <b>best time for non-technical people</b> to build something.</p>
-    <p>So I made this fuckup counter. it goes up every time I mess up.</p>
+    <p>oh, and with Claude and ChatGPT, it's the <b>best time for non-technical people</b> to build something.</p>
+    <p>so I made this fuckup counter. it goes up every time I mess up.</p>
   </div>
 
   <div class="fails">
     <div class="fails-head">
       <span class="fails-num">06</span>
       <span class="fails-meta">
-        <span class="label"><span class="pulse" aria-hidden="true"></span>Fuckup counter</span>
+        <span class="label"><span class="pulse" aria-hidden="true"></span>fuckup counter</span>
         <span>fuckups so far · latest: value</span>
       </span>
-      <button type="button" class="fails-toggle" id="fails-toggle" aria-expanded="false" data-more="Show all 6" data-less="Show less">Show all 6</button>
+      <button type="button" class="fails-toggle" id="fails-toggle" aria-expanded="false" data-more="show all 6" data-less="show less">show all 6</button>
     </div>
     <div class="fails-list">
       <div class="fail">
         <button type="button" class="fail-btn" aria-expanded="true" aria-controls="fl-6"><span class="fail-n">#6</span><span class="fail-what">overestimated the value of my product and got value vs price wrong.</span><span class="fail-tag">value</span></button>
-        <div class="fail-lesson" id="fl-6"><b>Lesson</b><span>find high value for the client at a low cost for you. it's a craft you only learn by doing.</span></div>
+        <div class="fail-lesson" id="fl-6"><b>lesson</b><span>find high value for the client at a low cost for you. it's a craft you only learn by doing.</span></div>
       </div>
       <div class="fail">
         <button type="button" class="fail-btn" aria-expanded="false" aria-controls="fl-5"><span class="fail-n">#5</span><span class="fail-what">tried to give the product away for free. setting a price felt scary. still fixing this one.</span><span class="fail-tag">pricing</span></button>
-        <div class="fail-lesson" id="fl-5" hidden><b>Lesson</b><span>set a price from day one. a trial is fine, but objections tell you the right price.</span></div>
+        <div class="fail-lesson" id="fl-5" hidden><b>lesson</b><span>set a price from day one. a trial is fine, but objections tell you the right price.</span></div>
       </div>
       <div class="fail">
         <button type="button" class="fail-btn" aria-expanded="false" aria-controls="fl-4"><span class="fail-n">#4</span><span class="fail-what">liked saying I am a founder more than actually being one.</span><span class="fail-tag">mindset</span></button>
-        <div class="fail-lesson" id="fl-4" hidden><b>Lesson</b><span>the one who does wins. act in uncertainty and fear, talk later.</span></div>
+        <div class="fail-lesson" id="fl-4" hidden><b>lesson</b><span>the one who does wins. act in uncertainty and fear, talk later.</span></div>
       </div>
       <div class="fail" data-extra hidden>
         <button type="button" class="fail-btn" aria-expanded="false" aria-controls="fl-3"><span class="fail-n">#3</span><span class="fail-what">was afraid to sell. Nodly already worked, but I kept growing the backlog to avoid the discomfort.</span><span class="fail-tag">sales</span></button>
-        <div class="fail-lesson" id="fl-3" hidden><b>Lesson</b><span>if it can be sold, even crooked, sell it now.</span></div>
+        <div class="fail-lesson" id="fl-3" hidden><b>lesson</b><span>if it can be sold, even crooked, sell it now. <a class="fail-try" data-track="nodly-link" data-track-where="fails" href="#nodly-game">try to sell it yourself</a></span></div>
       </div>
       <div class="fail" data-extra hidden>
         <button type="button" class="fail-btn" aria-expanded="false" aria-controls="fl-2"><span class="fail-n">#2</span><span class="fail-what">lost weeks on the landing page, the design and the product name.</span><span class="fail-tag">perfectionism</span></button>
-        <div class="fail-lesson" id="fl-2" hidden><b>Lesson</b><span>design and the name come last. iterate fast, validate fast. be a bit more cynical.</span></div>
+        <div class="fail-lesson" id="fl-2" hidden><b>lesson</b><span>design and the name come last. iterate fast, validate fast. be a bit more cynical.</span></div>
       </div>
       <div class="fail" data-extra hidden>
         <button type="button" class="fail-btn" aria-expanded="false" aria-controls="fl-1"><span class="fail-n">#1</span><span class="fail-what">spent ~2 years building a huge product. did 10 HR interviews and never tried to sell, not even a raw MVP.</span><span class="fail-tag">validation</span></button>
-        <div class="fail-lesson" id="fl-1" hidden><b>Lesson</b><span>bring a rough MVP to the first interview and try to sell it.</span></div>
+        <div class="fail-lesson" id="fl-1" hidden><b>lesson</b><span>bring a rough MVP to the first interview and try to sell it. <button type="button" class="egg" data-egg="3" aria-label="A hidden capsule. Pick it up"><img src="/assets/capsule.svg" alt=""></button></span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Shipping: full width under the fuckup counter, joined to it by the fail → fix → ship bridge -->
+<!-- Things I shipped: a box of throwable tags, joined to the fuckup counter by the fail, fix, ship bridge -->
 <div class="wrap ship-wrap">
   <div class="bridge" aria-hidden="true">
     <svg class="bridge-svg" viewBox="0 0 320 128" width="320" height="128">
@@ -390,43 +483,32 @@
     <span class="bridge-dot"></span>
     <span class="bridge-note">fail → fix → ship</span>
   </div>
-  <div class="widget ship" id="shipping" hidden
-       data-caption='{"one":"{n} contribution · last 4 months","other":"{n} contributions · last 4 months"}'
-       data-day='{"one":"{n} contribution","other":"{n} contributions"}'
-       data-none="nothing shipped" data-today="today. still building" data-ahead="still ahead"
-       data-private="GitLab work is in private projects, so only the counts are public.">
-    <div class="ship-top">
-      <span class="ship-kicker"><span class="ms fill" aria-hidden="true">bolt</span>Shipping</span>
-      <div class="seg" role="group" aria-label="Source">
-        <button type="button" class="seg-btn" data-src="all" aria-pressed="true" data-track="shipping-source" data-track-src="all">All</button>
-        <button type="button" class="seg-btn" data-src="github" aria-pressed="false" data-track="shipping-source" data-track-src="github">GitHub</button>
-        <button type="button" class="seg-btn" data-src="gitlab" aria-pressed="false" data-track="shipping-source" data-track-src="gitlab">GitLab</button>
-      </div>
+  <div class="widget shelf" id="shelf">
+    <div class="shelf-text" aria-live="polite">
+      <h3 class="shelf-title" id="shelf-title">things I shipped</h3>
+      <p class="shelf-story"><span id="shelf-story">grab one and throw it. tap one for the story.</span> <a id="shelf-link" data-track="shelf-link" hidden></a></p>
     </div>
-    <div class="ship-body">
-      <div class="ship-week">
-        <div class="ship-week-head">
-          <div class="ship-count"><span class="ship-num"><span id="ship-count">0</span><span class="ship-of">/7</span></span><span class="ship-sub">days shipped · this week</span></div>
-          <div class="ship-bars" id="ship-bars" role="group" aria-label="This week"></div>
-        </div>
-        <div class="ship-pick" id="ship-pick" aria-live="polite"></div>
+    <div class="shelf-floor">
+      <div class="shelf-box" id="shelf-box" role="group" aria-label="things I shipped">
+        <button type="button" class="thing t-violet" data-story="2 years and 2 months of building. closed in november 2026." data-link="#nodly" data-link-text="the whole story">Nodly</button>
+        <button type="button" class="thing t-white" data-story="5 years as a product manager, and then I pushed my own code. it felt amazing.">my first MR</button>
+        <button type="button" class="thing t-yellow" data-story="my best hit as a PM. ARPPU is how much one paying user brings.">+95% ARPPU</button>
+        <button type="button" class="thing t-beige" data-story="I don't know SQL. but one Python script, made with Claude and Cursor, moved 300 pictures to my Google Drive.">300 pictures</button>
+        <button type="button" class="thing t-green" data-story="Intermittent Fasting and Diet. ★ 4.7, 5.3K ratings. here I learned why people pay." data-link="https://apps.apple.com/us/app/intermittent-fasting-and-diet/id6443584386" data-link-text="open it">fasting app</button>
+        <button type="button" class="thing t-white" data-story="live since october 2026. still an MVP, and you're playing with it.">this site</button>
+        <button type="button" class="thing t-red" data-story="Bingo Lotto. 1M+ downloads. my crash course in what keeps players coming back." data-link="https://play.google.com/store/apps/details?id=com.severex.bingo.lottery.number&amp;hl=en" data-link-text="open it">bingo</button>
+        <button type="button" class="thing t-beige" data-story="more people went from the free version to the paid one.">+30% to paid</button>
+        <button type="button" class="thing t-yellow" data-story="1:30:57 at the finish. the only thing here I shipped with my legs.">Hyrox</button>
+        <button type="button" class="thing t-next" data-story="not shipped yet. but you can be one of the first to test it." data-link="#test" data-link-text="I want to test it"><img src="/assets/capsule-on-ink.svg" alt="">something new</button>
       </div>
-      <div class="ship-heat-wrap">
-        <div class="ship-sub" id="ship-caption"></div>
-        <div class="ship-heat" id="ship-heat" aria-hidden="true"></div>
-      </div>
-    </div>
-    <div class="ship-commits" id="ship-commits"></div>
-    <div class="ship-links">
-      <a class="ship-link" href="https://github.com/mikdudko" target="_blank" rel="noopener" data-track="social" data-track-to="github">GitHub<span class="ms" aria-hidden="true">arrow_outward</span></a>
-      <a class="ship-link" href="https://gitlab.com/dudko.mikalai" target="_blank" rel="noopener" data-track="social" data-track-to="gitlab">GitLab<span class="ms" aria-hidden="true">arrow_outward</span></a>
+      <button type="button" class="shelf-shake" id="shelf-shake" data-track="shelf-shake">shake it</button>
     </div>
   </div>
 </div>
 
 <!-- 04 People & life -->
 <section id="life" class="wrap life">
-  <h2 class="section-title">People &amp; life</h2>
+  <h2 class="section-title">people &amp; life</h2>
   <p class="section-sub">the stuff around the build.</p>
 
   <div class="life-grid">
@@ -434,21 +516,21 @@
       <div class="widget w-pad">
         <div class="w-top">
           <span class="w-kicker" style="color:oklch(0.5 0.13 285)"><span class="ms fill" aria-hidden="true">groups</span>Nodly crew</span>
-          <span class="w-aside">2025</span>
+          <span class="w-aside">2024 - 2026</span>
         </div>
         <div class="crew-photo"><img src="/assets/nodly-crew.jpg" alt="The Nodly crew" loading="lazy"></div>
         <p class="w-note">the people who said yes to this idea. thank you for being with me and trusting it.</p>
         <div class="thanks" style="background:oklch(0.96 0.03 285);color:oklch(0.45 0.13 285)"><span class="ms fill" aria-hidden="true">favorite</span>thank you, crew!</div>
       </div>
       <div class="widget w-pad li-card">
-        <div class="w-top"><span class="w-kicker" style="color:#0a66c2">LinkedIn</span><span class="w-aside">Oct 22, 2025</span></div>
-        <div class="li-title">Some people say “never mix friendship with work.”</div>
+        <div class="w-top"><span class="w-kicker" style="color:#0a66c2">LinkedIn</span><span class="w-aside">oct 22, 2025</span></div>
+        <div class="li-title">some people say “never mix friendship with work.”</div>
         <div class="li-body">I think that’s exactly what makes work meaningful. I always felt in my bones that building a team is very similar to friendship.</div>
         <div class="li-foot">
           <span class="li-who"><img src="/assets/mikalai-face.jpg" alt="">Mikalai Dudko</span>
           <span class="li-actions">
-            <a class="pill pill-sm li-read" data-track="social" data-track-to="linkedin-post" href="https://www.linkedin.com/feed/update/urn:li:activity:7386739001292111872/" target="_blank" rel="noopener">Read<span class="ms" aria-hidden="true">arrow_outward</span></a>
-            <a class="pill pill-sm li-connect" data-track="social" data-track-to="linkedin" data-track-where="life" href="https://www.linkedin.com/in/mikalai-dudko/" target="_blank" rel="noopener"><span class="ms fill" aria-hidden="true">person_add</span>Connect</a>
+            <a class="pill pill-sm li-read" data-track="social" data-track-to="linkedin-post" href="https://www.linkedin.com/feed/update/urn:li:activity:7386739001292111872/" target="_blank" rel="noopener">read<span class="ms" aria-hidden="true">arrow_outward</span></a>
+            <a class="pill pill-sm li-connect" data-track="social" data-track-to="linkedin" data-track-where="life" href="https://www.linkedin.com/in/mikalai-dudko/" target="_blank" rel="noopener"><span class="ms fill" aria-hidden="true">person_add</span>connect</a>
           </span>
         </div>
       </div>
@@ -457,7 +539,7 @@
     <div class="life-col">
       <div class="widget people" style="display:flex;flex-direction:column;gap:14px">
         <div class="w-top">
-          <span class="w-kicker" style="color:var(--love)"><span class="ms fill" aria-hidden="true">photo_library</span>My people</span>
+          <span class="w-kicker" style="color:var(--love)"><span class="ms fill" aria-hidden="true">photo_library</span>my people</span>
           <span class="w-aside" id="photo-pos" aria-live="polite">1 / 5</span>
         </div>
         <div class="carousel" id="carousel" tabindex="0" aria-label="My people photos">
@@ -465,7 +547,7 @@
           <figure class="life-photo"><img src="/assets/life-6.jpg" alt="Family" loading="lazy"><figcaption><span class="ms fill" aria-hidden="true">favorite</span>family</figcaption></figure>
           <figure class="life-photo"><img src="/assets/life-1.jpg" alt="My home" loading="lazy"><figcaption><span class="ms fill" aria-hidden="true">favorite</span>my home</figcaption></figure>
           <figure class="life-photo"><img src="/assets/life-2.jpg" alt="Tenerife, Spain" loading="lazy"><figcaption><span class="ms fill" aria-hidden="true">favorite</span>Tenerife, Spain</figcaption></figure>
-          <figure class="life-photo"><img src="/assets/life-3.jpg" alt="Dolomites, Italy" loading="lazy"><figcaption><span class="ms fill" aria-hidden="true">favorite</span>Dolomites, Italy</figcaption></figure>
+          <figure class="life-photo"><img src="/assets/life-3.jpg" alt="Dolomites, Italy" loading="lazy"><figcaption><span class="ms fill" aria-hidden="true">favorite</span>Dolomites, Italy</figcaption><button type="button" class="egg egg-photo" data-egg="4" aria-label="A hidden capsule. Pick it up"><img src="/assets/capsule.svg" alt=""></button></figure>
         </div>
         <div class="dots" id="photo-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
         <p class="w-note">I believe the people in my life are the most important thing. so thank you, everybody.</p>
@@ -473,7 +555,7 @@
       </div>
       <div class="widget w-pad clicker">
         <div class="w-top">
-          <span class="w-kicker" style="font-weight:700"><span class="ms fill" aria-hidden="true">ads_click</span>Fuckup clicker</span>
+          <span class="w-kicker" style="font-weight:700"><span class="ms fill" aria-hidden="true">ads_click</span>fuckup clicker</span>
           <span class="w-sub">tap it</span>
         </div>
         <div class="clk-body">
@@ -490,30 +572,31 @@
     <div class="life-col">
       <div class="widget w-pad follow-card" id="follow">
         <div class="w-top">
-          <span class="w-kicker" style="color:oklch(0.6 0.2 25)"><span class="ms fill" aria-hidden="true">notifications_active</span>Follow</span>
+          <span class="w-kicker" style="color:oklch(0.6 0.2 25)"><span class="ms fill" aria-hidden="true">notifications_active</span>follow</span>
           <span class="w-aside">no spam</span>
         </div>
         <div class="follow-title">pick what you want to get.</div>
         <div class="switches">
-          <button type="button" class="switch" data-id="log" role="switch" aria-checked="true" data-topic="Weekly build log"><span class="switch-text"><b>Weekly build log</b><small>what I built, what broke, what I learned</small></span><span class="track"></span></button>
-          <button type="button" class="switch" data-id="fails" role="switch" aria-checked="true" data-topic="Fuckup stories"><span class="switch-text"><b>Fuckup stories</b><small>every fail and the real reason behind it</small></span><span class="track"></span></button>
+          <button type="button" class="switch" data-id="next" role="switch" aria-checked="true" data-topic="something new"><span class="switch-text"><b>something new</b><small>be the first to see what's coming</small></span><span class="track"></span></button>
+          <button type="button" class="switch" data-id="log" role="switch" aria-checked="true" data-topic="weekly build log"><span class="switch-text"><b>weekly build log</b><small>what I built, what broke, what I learned</small></span><span class="track"></span></button>
+          <button type="button" class="switch" data-id="fails" role="switch" aria-checked="true" data-topic="fuckup stories"><span class="switch-text"><b>fuckup stories</b><small>every fail and the real reason behind it</small></span><span class="track"></span></button>
           <button type="button" class="switch" data-id="pm" role="switch" aria-checked="false" data-topic="PM insights"><span class="switch-text"><b>PM insights</b><small>how to build and validate ideas fast</small></span><span class="track"></span></button>
         </div>
         <form class="follow-form" id="follow-form" data-subject="Follow: {topics}" data-body="Hi Mikalai, please add me to: {topics}.">
           <input class="field" id="follow-email" type="email" placeholder="your email" aria-label="Your email" autocomplete="email">
           <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit" class="pill pill-dark follow-btn" disabled><span class="ms" aria-hidden="true">mail</span>Follow by email</button>
+          <button type="submit" class="pill pill-dark follow-btn" disabled><span class="ms" aria-hidden="true">mail</span>follow by email</button>
           <div class="form-note">I add you by hand for now.</div>
           <div class="form-note" id="follow-fail" hidden>couldn't sign you up from here. email me at <a id="follow-mailto" data-track="follow-fallback" href="mailto:dudko.mikalai@gmail.com">dudko.mikalai@gmail.com</a></div>
         </form>
-        <div class="form-done" id="follow-done" hidden>Done, you're on the list.</div>
+        <div class="form-done" id="follow-done" hidden>done, you're on the list.</div>
       </div>
       <div class="widget w-pad ig">
         <div class="w-top"><span class="w-kicker" style="color:oklch(0.56 0.22 355)">Instagram</span><span class="w-aside">@mikalai_dudko</span></div>
         <div class="ig-who">
           <span class="ig-ring"><img src="/assets/mikalai-face.jpg" alt=""></span>
           <span class="ig-name"><b>Mikalai Dudko</b><small>life outside the build</small></span>
-          <a class="ig-follow" data-track="social" data-track-to="instagram" href="https://www.instagram.com/mikalai_dudko/" target="_blank" rel="noopener">Follow</a>
+          <a class="ig-follow" data-track="social" data-track-to="instagram" href="https://www.instagram.com/mikalai_dudko/" target="_blank" rel="noopener">follow</a>
         </div>
         <div class="ig-grid">
           <img src="/assets/ig-1.jpg" alt="Instagram post" loading="lazy">
@@ -527,7 +610,7 @@
 
 <!-- 05 Contact -->
 <section id="contact" class="wrap contact">
-  <h2>Let's build <span>something</span> together.</h2>
+  <h2>let's build <span>something</span> together.</h2>
   <div class="contact-grid">
     <div class="contact-text">
       <p class="strong">this is my story, and it's just the beginning.</p>
@@ -547,24 +630,26 @@
         <span class="ms" aria-hidden="true">arrow_outward</span>
       </a>
       <div class="c-row">
-        <a class="c-text" data-track="contact" data-track-via="email" href="mailto:dudko.mikalai@gmail.com"><b>Email</b><span>dudko.mikalai@gmail.com</span></a>
+        <a class="c-text" data-track="contact" data-track-via="email" href="mailto:dudko.mikalai@gmail.com"><b>email</b><span>dudko.mikalai@gmail.com</span></a>
         <button type="button" class="c-copy" data-track="copy-email" data-track-where="contact" data-copy-email data-label="copy" data-done="copied">copy</button>
       </div>
     </div>
   </div>
   <footer class="footer">
     <span>Mikalai Dudko · Warsaw · 2026</span>
-    <span>this site is also an MVP.</span>
+    <span>this site is also an MVP. <button type="button" class="egg" data-egg="5" aria-label="A hidden capsule. Pick it up"><img src="/assets/capsule.svg" alt=""></button></span>
   </footer>
 </section>
 </main>
 
+<div class="eggs" id="eggs" role="status" hidden data-more="{n} of {total} found. keep looking" data-all="all {total}! we need to have a coffee"><img src="/assets/capsule-on-ink.svg" alt=""><span id="eggs-text"></span><a href="#pitch-form" id="eggs-go" data-track="eggs-coffee" hidden>let's do it</a></div>
+
 <nav class="dock" aria-label="Site">
-  <a href="#me" data-track="dock" data-track-to="me" aria-current="true"><span class="ms" aria-hidden="true">person</span><span>Me</span></a>
-  <a href="#journey" data-track="dock" data-track-to="journey" class="live"><span class="ms" aria-hidden="true">route</span><span>Journey</span></a>
-  <a href="#why" data-track="dock" data-track-to="why"><span class="ms" aria-hidden="true">edit_note</span><span>Why</span></a>
-  <a href="#life" data-track="dock" data-track-to="life"><span class="ms" aria-hidden="true">widgets</span><span>Life</span></a>
-  <a href="#contact" data-track="dock" data-track-to="contact"><span class="ms" aria-hidden="true">waving_hand</span><span>Contact</span></a>
+  <a href="#me" data-track="dock" data-track-to="me" aria-current="true"><span class="ms" aria-hidden="true">person</span><span>me</span></a>
+  <a href="#journey" data-track="dock" data-track-to="journey" class="live"><span class="ms" aria-hidden="true">route</span><span>journey</span></a>
+  <a href="#why" data-track="dock" data-track-to="why"><span class="ms" aria-hidden="true">edit_note</span><span>why</span></a>
+  <a href="#life" data-track="dock" data-track-to="life"><span class="ms" aria-hidden="true">widgets</span><span>life</span></a>
+  <a href="#contact" data-track="dock" data-track-to="contact"><span class="ms" aria-hidden="true">waving_hand</span><span>contact</span></a>
 </nav>
 </body>
 </html>

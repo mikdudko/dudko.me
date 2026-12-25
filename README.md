@@ -13,20 +13,31 @@ Every push to `main` deploys. Other branches get preview URLs.
 
 ## Forms
 
-The pitch form and the follow form post to `/api/pitch` and `/api/follow`. The Worker emails each one to dudko.mikalai@gmail.com from `forms@dudko.me`, with the visitor's email as reply-to when they gave one. If the send fails, the pitch form offers the visitor's email app, Gmail or copying the text, and the follow form shows a prefilled email link.
+The pitch form, the follow form and the "I want to test it" form in the AI voice tool's card post to `/api/pitch`, `/api/follow` and `/api/test`. The Worker emails each one to dudko.mikalai@gmail.com from `forms@dudko.me`, with the visitor's email as reply-to when they gave one. If the send fails, the pitch form offers the visitor's email app, Gmail or copying the text, and the other two show a prefilled email link.
+
+The test form has two sides: "I want to test it" needs a contact, and "I know someone who would" also asks who, without asking for that person's own contacts.
 
 This depends on Cloudflare Email Routing being on for dudko.me with dudko.mikalai@gmail.com verified as a destination address. Sends to a verified destination are free on every plan. The `EMAIL` binding is locked to that one address, and a rate limit (5 posts a minute per IP) plus a hidden honeypot field keep bots out.
 
 Local run: `npx wrangler dev` (needs Node). The email binding is simulated locally: nothing is sent, and wrangler prints where it saved each message.
 
-## Shipping widget
+## Interactive parts
 
-The dark Shipping card, full width right after the fuckup counter (Why section), shows this week's days with activity, an 18-week heatmap and the two latest commits, with an All / GitHub / GitLab switch. The page loads it from `/api/shipping` (`src/shipping.js`), which reads public pages only, so no tokens are involved:
+All of it is plain JavaScript in `app.js`, with the copy in the HTML. Everything also works by keyboard and touch, and calms down for visitors who prefer reduced motion.
 
-- GitHub: daily counts from the contribution calendar at github.com/users/mikdudko/contributions, recent commits from the activity feed at github.com/mikdudko.atom (public repos only).
-- GitLab: daily counts from gitlab.com/users/dudko.mikalai/calendar.json. Work there is in private projects, so it only shows up when "Include private contributions on my profile" is on in GitLab's profile settings, and only as counts.
+- **Timeline** (top of Journey): one lane per wallet card. Dates are the `data-from` / `data-to` months on each lane, both included; a lane without `data-to` runs on to the current month. The lines of the story are the `<li data-at="YYYY-MM">` items: each one shows from its month until the next. To add a project or close one, change those attributes on both pages.
+- **Links to a card**: `dudko.me/#next`, `/#test` (straight to the test form), `/#nodly` and `/#nodly-game` open the right card, so they can be shared.
+- **"Something is coming"**: each tap on the capsule shows the next `.hint`.
+- **2 years of Nodly in 20 seconds**: the mini-game in the Nodly card. Its lines are the `data-chips`, `data-after` and `data-no` lists. The falling backlog is `pile.js`, a small physics engine of our own, loaded when it's first needed.
+- **Things I shipped** (full width after the fuckup counter): tags that drop into a box, to grab, throw, shake and tap for their story. Each one is a `.thing` button with `data-story` and, if there's somewhere to go, `data-link` and `data-link-text`. It uses `pile.js` too.
+- **My people**: a pile of photos to drag or tap through.
+- **Five hidden capsules** (`.egg`): behind the hero photo, on the timeline around July 2025, in fuckup #1, on the last photo of the pile and in the footer. Finding all five opens the pitch form with "a coffee" picked. The count stays in the visitor's browser only.
 
-Responses are cached for an hour (5 minutes if a source failed). If nothing loads, the card stays hidden.
+This repo is public. Keep the new project's name out of code, file names and commits until it's announced.
+
+## Look
+
+Text is written in small letters. Only names (people, places, companies, products), "I" and abbreviations keep their capitals; month names don't. Inter for all text, IBM Plex Mono for small labels. The new project has its own colours: `--next-ink`, `--next-yellow`, `--next-paper`.
 
 ## Analytics
 
@@ -40,7 +51,13 @@ To track a click, give the element `data-track="event-name"` and, if useful, `da
 | `dock` | a click in the bottom dock | `to` |
 | `explore` | the hero's "Explore the journey" link | |
 | `lang-switch` | the EN/RU switch | `to` |
-| `journey-open` | a wallet card is opened | `card` |
+| `journey-open` | a wallet card is opened | `card`, `from=timeline` when it was a lane |
+| `timeline-play`, `timeline-drag` | "Play the story", and the first drag (once per visit) | |
+| `next-link`, `follow-ride` | links to the new project's card and to the follow form | `where` |
+| `test-kind`, `test-start`, `test-send`, `test-fallback` | the test form: a side is picked, first typing (once per visit), sent, and the email link after a failed send | `kind=test\|refer`, `result=sent\|failed` |
+| `hint` | a hint in the "something is coming" card (each once per visit) | `n` |
+| `nodly-game-start`, `nodly-game` | the mini-game is started (once per visit), and each ending | `result=lost\|won`, `features` |
+| `egg-found`, `eggs-coffee` | a hidden capsule is found, and the coffee button after all five | `n` |
 | `pitch-type` | a pitch chip is picked | `type` |
 | `pitch-start` | first typing in the pitch form (once per visit) | `type` |
 | `pitch-send` | the pitch form is sent | `type`, `result=sent\|failed` |
@@ -51,9 +68,10 @@ To track a click, give the element `data-track="event-name"` and, if useful, `da
 | `follow-fallback` | the email link after a failed follow | |
 | `fail-open`, `fails-show-all` | the fuckup log | `n` |
 | `clicker-tap` | the "I failed" clicker (once per visit) | |
-| `carousel-swipe` | the people carousel is swiped (once per visit) | |
-| `shipping-source`, `shipping-commit` | the Shipping widget | `src`, `repo` |
-| `copy-email`, `contact`, `social`, `nodly-link`, `try-nodly`, `refer-hr`, `project-link` | contact and outbound links | `where`, `via`, `to` |
+| `carousel-swipe` | the photo pile is flicked (once per visit) | |
+| `shelf-pick`, `shelf-link` | a shipped thing is tapped, and the link in its story | `item` |
+| `shelf-throw`, `shelf-shake` | the first throw (once per visit), and "shake it" | |
+| `copy-email`, `contact`, `social`, `nodly-link`, `project-link` | contact links, links out, and links to the Nodly card | `where`, `via`, `to` |
 | `outbound` | any other link leaving the site | `to` |
 
 Useful funnels in Umami: `section-view` (journey) → `pitch-start` → `pitch-send` (sent), and `section-view` (life) → `follow-start` → `follow-email` (sent).
@@ -62,7 +80,8 @@ Useful funnels in Umami: `section-view` (journey) → `pitch-start` → `pitch-s
 
 - `public/` the live site
   - `index.html` English (`/`), `ru/index.html` Russian (`/ru/`). Same markup, different text: change both together.
-  - `styles.css` and `app.js` are shared. All visible text lives in the HTML, including email subjects (`data-*` attributes).
+  - `styles.css` and `app.js` are shared. All visible text lives in the HTML, including email subjects (`data-*` attributes). `pile.js` is the mini-game's physics.
 - `src/worker.js` the form API (see Forms)
 - `drafts/` design drafts (v2 = the Apple-style artifact version, not live)
+  - `linkedin/` the LinkedIn header: `header.png` to upload, `header.html` to change it. The same file draws the link previews (`public/assets/og.jpg`, `og-ru.jpg`).
 - `references/` design references, git-ignored

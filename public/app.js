@@ -78,25 +78,56 @@
       slot.style.transition = '';
     }
   };
-  slots.forEach(slot => {
-    const card = slot.firstElementChild;
-    card.addEventListener('click', () => {
-      slots.forEach(s => {
-        const c = s.firstElementChild;
-        const on = c === card;
-        s.classList.toggle('is-open', on);
-        s.style.height = '';
-        c.setAttribute('aria-expanded', String(on));
-        $('#' + c.getAttribute('aria-controls')).hidden = !on;
-      });
-      fitOpenSlot(true);
-      // On one column the article sits below the wallet, so bring it into view.
-      if (window.innerWidth < 900) {
-        const article = $('#' + card.getAttribute('aria-controls'));
-        setTimeout(() => article.scrollIntoView({ behavior: 'smooth', block: 'start' }), 460);
-      }
+  const lanes = $$('.tl-lane');
+  const articleOf = slot => $('#' + slot.firstElementChild.getAttribute('aria-controls'));
+  const markLane = () => {
+    const id = articleOf($('.w-slot.is-open')).id;
+    lanes.forEach(l => l.setAttribute('aria-pressed', String(id === 'p-' + l.dataset.card)));
+  };
+  const openCard = (slot, animate) => {
+    slots.forEach(s => {
+      const on = s === slot;
+      if (!animate) s.style.transition = 'none';
+      s.classList.toggle('is-open', on);
+      s.style.height = '';
+      s.firstElementChild.setAttribute('aria-expanded', String(on));
+      articleOf(s).hidden = !on;
     });
+    if (slot.dataset.hash === 'nodly') document.dispatchEvent(new Event('nodly-open'));
+    fitOpenSlot(animate);
+    if (!animate) slots.forEach(s => { void s.offsetHeight; s.style.transition = ''; });
+    markLane();
+  };
+  // Opens a card and brings it into view. On one column the article sits below the wallet, so the scroll
+  // waits for the wallet to finish moving; someone arriving from a link lands on it at once instead.
+  const showCard = (slot, target, instant) => {
+    const narrow = window.innerWidth < 900;
+    const to = target || (narrow ? articleOf(slot) : $('.journey-grid'));
+    openCard(slot, !instant);
+    if (instant) to.scrollIntoView({ behavior: 'instant', block: 'start' });
+    else setTimeout(() => to.scrollIntoView({ behavior: 'smooth', block: 'start' }), narrow ? 460 : 60);
+  };
+  slots.forEach(slot => slot.firstElementChild.addEventListener('click', () => {
+    if (window.innerWidth < 900) showCard(slot);
+    else openCard(slot, true);
+  }));
+  lanes.forEach(lane => lane.addEventListener('click', () => showCard(slots.find(s => articleOf(s).id === 'p-' + lane.dataset.card))));
+  // dudko.me/#next, /#nodly and /#nodly-game open the right card, from outside and from links on the page.
+  const goTo = (hash, instant) => {
+    const target = hash.length > 1 && document.getElementById(hash.slice(1));
+    const slot = slots.find(s => '#' + s.dataset.hash === hash) || (target && slots.find(s => articleOf(s).contains(target)));
+    if (slot) showCard(slot, target, instant);
+    return Boolean(slot);
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || !goTo(a.getAttribute('href'))) return;
+    e.preventDefault();
+    history.pushState(null, '', a.getAttribute('href'));
   });
+  window.addEventListener('hashchange', () => goTo(location.hash));
+  window.addEventListener('load', () => goTo(location.hash, true));
+  markLane();
   let fitQueued = false;
   window.addEventListener('resize', () => {
     if (fitQueued) return;
@@ -105,6 +136,221 @@
   }, { passive: true });
   fitOpenSlot(false);
   if (document.fonts) document.fonts.ready.then(() => fitOpenSlot(false));
+
+  // Timeline: one lane per card on a shared scale of months. Dates live in the HTML (data-from / data-to,
+  // both months included); a lane without data-to runs on to the current month, so the page never goes stale.
+  const pageLang = document.documentElement.lang;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const inWarsaw = (lang, options) => new Intl.DateTimeFormat(lang, { timeZone: 'Europe/Warsaw', ...options });
+  const warsawDate = when => inWarsaw('en-CA').format(new Date(when));
+  const monthIndex = date => Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7)) - 1;
+  const monthName = index => {
+    const d = new Date(Date.UTC(Math.floor(index / 12), index % 12, 1));
+    const m = new Intl.DateTimeFormat(pageLang, { month: 'long', timeZone: 'UTC' }).format(d);
+    return `${m.toLowerCase()} ${d.getUTCFullYear()}`;
+  };
+  const tl = $('#timeline');
+  const range = $('#tl-range');
+  const playBtn = $('#tl-play');
+  const tlStart = monthIndex(tl.dataset.start);
+  const tlNow = monthIndex(warsawDate(Date.now())) - tlStart;
+  const months = tlNow + 4; // three months of future, for the bars that are still going
+  const story = $$('#tl-story li').map(el => ({ el, at: monthIndex(el.dataset.at) - tlStart }));
+  tl.style.setProperty('--n', months);
+  tl.style.setProperty('--now', tlNow);
+  range.max = tlNow;
+  lanes.forEach(l => {
+    const to = l.dataset.to ? monthIndex(l.dataset.to) - tlStart + 1 : tlNow + 1;
+    l.style.setProperty('--from', monthIndex(l.dataset.from) - tlStart);
+    l.style.setProperty('--to', to);
+  });
+  for (let m = 0; m <= tlNow; m += 1) {
+    if ((tlStart + m) % 12) continue;
+    const y = document.createElement('span');
+    y.textContent = (tlStart + m) / 12;
+    y.style.setProperty('--at', m);
+    $('#tl-years').appendChild(y);
+  }
+  $('.tl-now').style.setProperty('--at', tlNow + 1);
+  // Early in a year its label would run into "now" or the handwritten note, so it steps aside while they're there.
+  const tidyYears = () => {
+    const busy = [$('.tl-now'), ...(tl.matches('.touched, .playing') ? [] : [$('.tl-note')])].map(el => el.getBoundingClientRect());
+    $$('#tl-years span:not(.tl-now)').forEach(y => {
+      const r = y.getBoundingClientRect();
+      y.style.visibility = busy.some(b => r.left < b.right + 6 && r.right > b.left - 6) ? 'hidden' : '';
+    });
+  };
+  if (document.fonts) document.fonts.ready.then(() => tidyYears());
+  window.addEventListener('resize', tidyYears, { passive: true });
+  const tlEgg = $('.egg-tl');
+  const eggAt = monthIndex(tlEgg.dataset.at) - tlStart;
+  tlEgg.style.setProperty('--at', eggAt);
+  let month = tlNow;
+  const showMonth = m => {
+    month = Math.max(0, Math.min(tlNow, m));
+    tl.style.setProperty('--p', month + 1);
+    range.value = month;
+    const name = monthName(tlStart + month);
+    const line = story.filter(s => s.at <= month).pop();
+    $('#tl-month').textContent = name;
+    story.forEach(s => s.el.classList.toggle('on', s === line));
+    range.setAttribute('aria-valuetext', `${name}: ${line.el.lastChild.textContent}`);
+    lanes.forEach(l => l.classList.toggle('done', Boolean(l.dataset.to) && month >= monthIndex(l.dataset.to) - tlStart));
+    tl.classList.toggle('egg-near', Math.abs(month - eggAt) <= 1);
+  };
+  // Two speeds: a quick sweep the first time the timeline is seen, and "Play the story", which stops on every line.
+  let playing;
+  const playLabel = $('span:last-child', playBtn);
+  const playText = playLabel.textContent;
+  const stopPlaying = () => {
+    clearTimeout(playing);
+    playing = null;
+    tl.classList.remove('playing');
+    tidyYears();
+    playLabel.textContent = playText;
+    $('.ms', playBtn).textContent = 'play_arrow';
+  };
+  const playFrom = (m, reading) => {
+    showMonth(m);
+    if (month >= tlNow) { stopPlaying(); return; }
+    playing = setTimeout(() => playFrom(m + 1, reading), reading && story.some(s => s.at === m) ? 2100 : 70);
+  };
+  playBtn.addEventListener('click', () => {
+    if (playing) { stopPlaying(); return; }
+    tl.classList.add('playing');
+    playLabel.textContent = playBtn.dataset.stop;
+    $('.ms', playBtn).textContent = 'stop';
+    playFrom(0, true);
+  });
+  // Dragging follows the finger exactly and settles on the month when it lets go.
+  const dragTo = e => {
+    const box = $('.tl-chart').getBoundingClientRect();
+    tl.style.setProperty('--p', Math.max(1, Math.min(tlNow + 1, (e.clientX - box.left) / box.width * months)));
+  };
+  range.addEventListener('pointerdown', e => { stopPlaying(); tl.classList.add('dragging', 'touched'); tidyYears(); dragTo(e); trackOnce('timeline-drag'); });
+  range.addEventListener('pointermove', e => { if (tl.classList.contains('dragging')) dragTo(e); });
+  ['pointerup', 'pointercancel', 'blur'].forEach(ev => range.addEventListener(ev, () => { tl.classList.remove('dragging'); showMonth(month); }));
+  range.addEventListener('input', () => {
+    stopPlaying();
+    const p = tl.style.getPropertyValue('--p');
+    showMonth(Number(range.value));
+    if (tl.classList.contains('dragging')) tl.style.setProperty('--p', p);
+    trackOnce('timeline-drag');
+  });
+  showMonth(tlNow);
+  if (!calm && 'IntersectionObserver' in window && !location.hash) {
+    const seen = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      seen.disconnect();
+      tl.classList.add('playing');
+      playFrom(0, false);
+    }, { threshold: .55 });
+    seen.observe(tl);
+  }
+
+  // The time in Warsaw, next to the city.
+  const clock = inWarsaw(pageLang, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const tick = () => { $('#warsaw-time').textContent = ` · ${clock.format(new Date())}`; };
+  tick();
+  setInterval(tick, 10000);
+
+  // The new project: every tap opens the capsule on the next hint, and after the last one it starts over.
+  const stage = $('#stage');
+  const hints = $$('.hint', stage);
+  const stageLabel = $('#stage-label');
+  const idleLabel = stageLabel.textContent;
+  let hint = 0;
+  $('#cap').addEventListener('click', () => {
+    hint = (hint + 1) % hints.length;
+    hints.forEach((h, i) => h.classList.toggle('on', i === hint));
+    stageLabel.textContent = hint ? stage.dataset.hint.replace('{n}', hint).replace('{total}', hints.length - 1) : idleLabel;
+    // Snap shut first, so the next hint pops out of it again.
+    stage.classList.remove('open');
+    if (hint) setTimeout(() => stage.classList.add('open'), calm ? 0 : 140);
+    if (hint && !tracked.has(`hint-${hint}`)) {
+      tracked.add(`hint-${hint}`);
+      track('hint', { n: hint });
+    }
+  });
+
+  // 2 years of Nodly in 20 seconds. Building a feature always works and moves the calendar three months on;
+  // selling finds an excuse three times and then gives in. Both endings are in the HTML.
+  const game = $('#nodly-game');
+  const list = key => game.dataset[key].split(' | ');
+  const gameStart = monthIndex(game.dataset.start);
+  const gameEnd = monthIndex(game.dataset.end);
+  const say = $('#game-say');
+  const ask = say.textContent;
+  const sell = $('#game-sell');
+  const sellText = sell.textContent;
+  let gameMonth, features, excuses;
+  // The backlog falls and piles up (pile.js). It loads when the Nodly card opens; until then, or if the
+  // visitor prefers less motion, the tags just line up.
+  const pileBox = $('#game-pile');
+  let pile = null;
+  const loadPile = () => {
+    if (!pile) pile = calm ? Promise.resolve(null) : import('/pile.js').then(m => m.createPile(pileBox)).catch(() => null);
+    return pile;
+  };
+  const withPile = fn => { if (pile) pile.then(p => { if (p) fn(p); }); };
+  const gameOver = ending => {
+    say.hidden = true;
+    $(`#game-${ending}`).hidden = false;
+    $('#game-build').hidden = sell.hidden = true;
+    $('#game-again').hidden = false;
+    $('#game-stamp').hidden = ending !== 'lost';
+    game.classList.toggle('won', ending === 'won');
+    if (ending === 'won') $('#game-traction').textContent = $('#game-traction').dataset.won;
+    withPile(p => (ending === 'won' ? p.empty() : setTimeout(() => p.jolt(), 160)));
+    track('nodly-game', { result: ending, features });
+  };
+  const resetGame = () => {
+    gameMonth = gameStart;
+    features = excuses = 0;
+    game.classList.remove('won');
+    withPile(p => p.clear());
+    pileBox.replaceChildren();
+    $('#game-month').textContent = monthName(gameMonth);
+    $('#game-features').textContent = $('#game-traction').textContent = 0;
+    say.textContent = ask;
+    say.hidden = $('#game-build').hidden = sell.hidden = false;
+    $('#game-lost').hidden = $('#game-won').hidden = $('#game-again').hidden = $('#game-stamp').hidden = true;
+    sell.textContent = sellText;
+    sell.style.transform = '';
+  };
+  $('#game-build').addEventListener('click', () => {
+    trackOnce('nodly-game-start');
+    const chip = document.createElement('span');
+    chip.textContent = list('chips')[features % list('chips').length];
+    loadPile().then(p => (p ? p.drop(chip) : pileBox.appendChild(chip)));
+    say.textContent = list('after')[features % list('after').length];
+    features += 1;
+    gameMonth = Math.min(gameEnd, gameMonth + 3);
+    $('#game-month').textContent = monthName(gameMonth);
+    $('#game-features').textContent = features;
+    sell.textContent = sellText;
+    if (gameMonth === gameEnd) {
+      $('.game-n').textContent = features;
+      gameOver('lost');
+    }
+  });
+  const dodge = () => {
+    const [x, y] = [[-26, -12], [30, 8], [-8, 14]][excuses % 3];
+    if (!calm) sell.style.transform = `translate(${x}px, ${y}px) rotate(${x > 0 ? 3 : -3}deg)`;
+    sell.textContent = list('no')[excuses];
+    excuses += 1;
+    trackOnce('nodly-game-start');
+  };
+  // With a mouse the button runs before it's pressed; on touch and keyboard each press gets an excuse.
+  sell.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && excuses < 3) dodge(); });
+  sell.addEventListener('click', () => {
+    if (excuses < 3) { dodge(); return; }
+    $('.game-m').textContent = monthName(gameMonth);
+    gameOver('won');
+  });
+  document.addEventListener('nodly-open', () => setTimeout(loadPile, 300), { once: true });
+  $('#game-again').addEventListener('click', () => { resetGame(); $('#game-build').focus({ preventScroll: true }); });
+  resetGame();
 
   // POST to the form API in src/worker.js. Anything but a 2xx counts as a failure, so callers can fall back.
   const postForm = (path, data) => fetch(path, {
@@ -116,7 +362,7 @@
   // Pitch form: Send posts the pitch to the API, which emails it to me. If that fails, the visitor
   // gets three ways to send it themselves: their email app, Gmail in the browser, or copying the text.
   const pitchForm = $('#pitch-form');
-  const chips = $$('.chip');
+  const chips = $$('.chip', pitchForm);
   const pitchText = $('#pitch-text');
   const pitchContact = $('#pitch-contact');
   const sendBtn = $('.send', pitchForm);
@@ -184,6 +430,52 @@
     pitchText.focus();
   });
 
+  // Testers for the new project: "I want to test it" needs a contact, "I know someone" also asks who.
+  const testForm = $('#test-form');
+  const testKinds = $$('.chip', testForm);
+  const testWho = $('#test-who');
+  const testContact = $('#test-contact');
+  const testSend = $('.send', testForm);
+  const testSendText = testSend.textContent;
+  const refers = () => testKinds[1].getAttribute('aria-pressed') === 'true';
+  let testSending = false;
+  const testReady = () => !testSending && testContact.value.trim().length >= 3 && (!refers() || testWho.value.trim().length >= 2);
+  const syncTest = () => { testSend.disabled = !testReady(); };
+  testKinds.forEach(kind => kind.addEventListener('click', () => {
+    testKinds.forEach(k => k.setAttribute('aria-pressed', String(k === kind)));
+    testWho.hidden = !refers();
+    testSend.textContent = refers() ? testSend.dataset.refer : testSendText;
+    $('#test-note').hidden = refers();
+    $('#test-note-refer').hidden = !refers();
+    $('#test-fail').hidden = true;
+    (refers() ? testWho : testContact).focus({ preventScroll: true });
+    syncTest();
+  }));
+  [testWho, testContact].forEach(field => field.addEventListener('input', () => { syncTest(); trackOnce('test-start'); }));
+  window.addEventListener('pageshow', syncTest);
+  syncTest();
+  testForm.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!testReady()) return;
+    const kind = refers() ? 'refer' : 'test';
+    testSending = true;
+    syncTest();
+    postForm('/api/test', { kind, who: refers() ? testWho.value.trim() : '', contact: testContact.value.trim(), website: $('.hp', testForm).value })
+      .then(() => {
+        track('test-send', { kind, result: 'sent' });
+        testForm.hidden = true;
+        $(kind === 'refer' ? '#test-done-refer' : '#test-done').hidden = false;
+      })
+      .catch(() => {
+        track('test-send', { kind, result: 'failed' });
+        const subject = kind === 'refer' ? testForm.dataset.subjectRefer : testForm.dataset.subject;
+        $('#test-mailto').href = mailto(subject, [testWho.value.trim(), testContact.value.trim()].filter(Boolean).join('\n\n'));
+        $('#test-note').hidden = $('#test-note-refer').hidden = true;
+        $('#test-fail').hidden = false;
+      })
+      .finally(() => { testSending = false; syncTest(); });
+  });
+
   // Fuckup log: accordion rows, first three shown until "Show all".
   $$('.fail-btn').forEach(btn => btn.addEventListener('click', () => {
     const lesson = $('#' + btn.getAttribute('aria-controls'));
@@ -205,21 +497,96 @@
     if (showAll) track('fails-show-all');
   });
 
-  // People carousel: position counter and dots follow the scroll.
+  // My people: a pile of prints. Drag or tap the top one and it goes to the back; arrow keys work too.
   const carousel = $('#carousel');
+  const photos = $$('.life-photo', carousel);
   const dots = $$('#photo-dots span');
-  const pos = $('#photo-pos');
-  let idx = 0;
-  carousel.addEventListener('scroll', () => {
-    const first = carousel.firstElementChild;
-    const step = first ? first.offsetWidth + 8 : 1;
-    const i = Math.max(0, Math.min(dots.length - 1, Math.round(carousel.scrollLeft / step)));
-    if (i === idx) return;
-    idx = i;
+  let order = photos.map((_, i) => i);
+  const stackPhotos = () => {
+    order.forEach((i, depth) => photos[i].style.setProperty('--depth', depth));
+    dots.forEach((d, i) => d.classList.toggle('on', i === order[0]));
+    $('#photo-pos').textContent = `${order[0] + 1} / ${photos.length}`;
+  };
+  const moveTo = (photo, x, y) => {
+    photo.style.setProperty('--x', `${x}px`);
+    photo.style.setProperty('--y', `${y}px`);
+    photo.style.setProperty('--turn', `${x / 14}deg`);
+  };
+  // Off to the side first, then in again underneath the others.
+  const flick = side => {
+    const photo = photos[order[0]];
+    moveTo(photo, side * photo.offsetWidth * 1.05, -14);
     trackOnce('carousel-swipe');
-    dots.forEach((d, j) => d.classList.toggle('on', j === i));
-    pos.textContent = `${i + 1} / ${dots.length}`;
-  }, { passive: true });
+    setTimeout(() => {
+      order = [...order.slice(1), order[0]];
+      stackPhotos();
+      moveTo(photo, 0, 0);
+    }, calm ? 0 : 210);
+  };
+  const flickBack = () => {
+    order = [order[order.length - 1], ...order.slice(0, -1)];
+    stackPhotos();
+  };
+  let photoDrag = null;
+  carousel.addEventListener('pointerdown', e => {
+    if (e.button || e.target.closest('.egg')) return;
+    photoDrag = { x: e.clientX, y: e.clientY, dx: 0, photo: photos[order[0]] };
+    photoDrag.photo.classList.add('dragging');
+    carousel.setPointerCapture(e.pointerId);
+  });
+  carousel.addEventListener('pointermove', e => {
+    if (!photoDrag) return;
+    photoDrag.dx = e.clientX - photoDrag.x;
+    moveTo(photoDrag.photo, photoDrag.dx, (e.clientY - photoDrag.y) * .4);
+  });
+  const dropPhoto = cancelled => {
+    if (!photoDrag) return;
+    const { dx, photo } = photoDrag;
+    photoDrag = null;
+    photo.classList.remove('dragging');
+    if (!cancelled && (Math.abs(dx) > 56 || Math.abs(dx) < 4)) flick(dx < 0 ? -1 : 1);
+    else moveTo(photo, 0, 0);
+  };
+  carousel.addEventListener('pointerup', () => dropPhoto(false));
+  carousel.addEventListener('pointercancel', () => dropPhoto(true));
+  carousel.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || (e.target === carousel && (e.key === 'Enter' || e.key === ' '))) flick(1);
+    else if (e.key === 'ArrowLeft') flickBack();
+    else return;
+    e.preventDefault();
+  });
+  carousel.classList.add('stacked');
+  stackPhotos();
+
+  // Hidden capsules: found ones are remembered in this browser only. All five earn a coffee invitation,
+  // which opens the pitch form with "a coffee" picked.
+  const eggs = $$('.egg');
+  const eggsNote = $('#eggs');
+  const EGGS_KEY = 'md-eggs';
+  let foundEggs = [];
+  try { foundEggs = (localStorage.getItem(EGGS_KEY) || '').split(',').filter(Boolean); } catch (e) {}
+  eggs.forEach(egg => { egg.hidden = foundEggs.includes(egg.dataset.egg); });
+  let eggsTimer;
+  eggs.forEach(egg => egg.addEventListener('click', e => {
+    e.stopPropagation();
+    if (foundEggs.includes(egg.dataset.egg)) return;
+    foundEggs.push(egg.dataset.egg);
+    try { localStorage.setItem(EGGS_KEY, foundEggs.join(',')); } catch (err) {}
+    egg.classList.add('found');
+    setTimeout(() => { egg.hidden = true; }, 400);
+    const all = foundEggs.length === eggs.length;
+    $('#eggs-text').textContent = (all ? eggsNote.dataset.all : eggsNote.dataset.more).replace('{n}', foundEggs.length).replace('{total}', eggs.length);
+    $('#eggs-go').hidden = !all;
+    eggsNote.hidden = false;
+    clearTimeout(eggsTimer);
+    eggsTimer = setTimeout(() => { eggsNote.hidden = true; }, all ? 15000 : 3200);
+    track('egg-found', { n: foundEggs.length });
+  }));
+  $('#eggs-go').addEventListener('click', () => {
+    chips.find(c => c.dataset.type === 'coffee').click();
+    eggsNote.hidden = true;
+    setTimeout(() => pitchText.focus({ preventScroll: true }), 700);
+  });
 
   // Fuckup clicker: the visitor's own count, kept in their browser only.
   const clkCount = $('#clk-count');
@@ -275,98 +642,48 @@
       .finally(() => { followSending = false; syncFollow(); });
   });
 
-  // Shipping: daily activity from GitHub and GitLab (src/shipping.js), shown as this week's bars,
-  // an 18-week heatmap and the latest public commits. The widget stays hidden if the data can't be
-  // loaded. Day names, relative times and plural rules come from Intl, so the copy stays in the HTML.
-  const ship = $('#shipping');
-  const pageLang = document.documentElement.lang;
-  const node = (tag, cls, text) => {
-    const e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
-  };
-  const plural = (forms, n) => {
-    const f = JSON.parse(forms);
-    return (f[new Intl.PluralRules(pageLang).select(n)] || f.other).replace('{n}', n.toLocaleString(pageLang));
-  };
-  const timeAgo = iso => {
-    const s = (new Date(iso) - Date.now()) / 1000;
-    const rtf = new Intl.RelativeTimeFormat(pageLang, { numeric: 'auto' });
-    for (const [unit, size] of [['month', 2592000], ['day', 86400], ['hour', 3600], ['minute', 60]]) {
-      if (Math.abs(s) >= size) return rtf.format(Math.round(s / size), unit);
-    }
-    return rtf.format(0, 'minute');
-  };
-  const warsawDate = iso => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Warsaw' }).format(new Date(iso));
-  const heatLevel = n => (n === 0 ? 0 : n <= 2 ? 1 : n <= 5 ? 2 : n <= 9 ? 3 : 4);
-  if (ship) fetch('/api/shipping').then(res => (res.ok ? res.json() : Promise.reject(res.status))).then(data => {
-    if (!data.github && !data.gitlab) return;
-    const start = Date.parse(`${data.start}T00:00:00Z`);
-    const dates = (data.github || data.gitlab).map((_, i) => new Date(start + i * 86400000));
-    const iso = dates.map(d => d.toISOString().slice(0, 10));
-    const todayIdx = iso.indexOf(data.today);
-    if (todayIdx < 0) return;
-    const weekStart = iso.length - 7;
-    const dayName = (d, weekday) => {
-      const s = new Intl.DateTimeFormat(pageLang, { weekday, timeZone: 'UTC' }).format(d);
-      return s[0].toUpperCase() + s.slice(1);
-    };
-    let src = 'all';
-    let pick = todayIdx;
-    const counts = () => iso.map((_, i) => (src !== 'gitlab' && data.github ? data.github[i] : 0) + (src !== 'github' && data.gitlab ? data.gitlab[i] : 0));
-    // Only GitHub commits are public; GitLab work shows up as counts alone.
-    const commits = () => (src === 'gitlab' ? [] : data.commits.filter(c => c.at));
-    const dayText = (i, n) => {
-      const c = commits().find(x => warsawDate(x.at) === iso[i]);
-      if (c) return c.msg;
-      if (n > 0) return plural(ship.dataset.day, n);
-      if (i === todayIdx) return ship.dataset.today;
-      return i > todayIdx ? ship.dataset.ahead : ship.dataset.none;
-    };
-
-    // Cells and bars are built once; render() only updates their state.
-    const cells = iso.map(() => $('#ship-heat').appendChild(node('span')));
-    const bars = dates.slice(weekStart).map((d, j) => {
-      const b = node('button', 'ship-bar');
-      b.type = 'button';
-      b.setAttribute('aria-label', dayName(d, 'long'));
-      b.append(node('i'), dayName(d, 'narrow'));
-      ['mouseenter', 'focus', 'click'].forEach(ev => b.addEventListener(ev, () => { pick = weekStart + j; render(); }));
-      return $('#ship-bars').appendChild(b);
+  // Things I shipped: the tags drop into the box when it comes into view, then they can be grabbed, thrown,
+  // shaken and tapped. A tap (not the end of a throw) swaps the headline for that thing's story.
+  const shelfBox = $('#shelf-box');
+  const things = $$('.thing', shelfBox);
+  const shelfLink = $('#shelf-link');
+  let grabbedAt = [0, 0];
+  shelfBox.addEventListener('pointerdown', e => { grabbedAt = [e.clientX, e.clientY]; });
+  things.forEach(thing => {
+    thing.setAttribute('aria-pressed', 'false');
+    thing.addEventListener('click', e => {
+      // e.detail is 0 when the click came from the keyboard.
+      if (e.detail && Math.hypot(e.clientX - grabbedAt[0], e.clientY - grabbedAt[1]) > 6) { trackOnce('shelf-throw'); return; }
+      things.forEach(other => other.setAttribute('aria-pressed', String(other === thing)));
+      $('#shelf-title').textContent = thing.textContent;
+      $('#shelf-story').textContent = thing.dataset.story;
+      const { link = '', linkText = '' } = thing.dataset;
+      shelfLink.hidden = !link;
+      shelfLink.textContent = linkText;
+      shelfLink.href = link || '#';
+      shelfLink.target = link.startsWith('#') ? '' : '_blank';
+      shelfLink.rel = 'noopener';
+      track('shelf-pick', { item: things.indexOf(thing) + 1 });
     });
-    const render = () => {
-      const n = counts();
-      cells.forEach((c, i) => { c.className = i > todayIdx ? 'ahead' : `l${heatLevel(n[i])}`; });
-      bars.forEach((b, j) => {
-        const i = weekStart + j;
-        b.className = `ship-bar${n[i] > 0 ? ' on' : ''}${i === todayIdx ? ' today' : ''}${i > todayIdx ? ' ahead' : ''}`;
-        b.setAttribute('aria-pressed', String(i === pick));
-      });
-      $('#ship-count').textContent = n.slice(weekStart, todayIdx + 1).filter(x => x > 0).length;
-      $('#ship-pick').replaceChildren(node('span', null, dayName(dates[pick], 'short')), ` · ${dayText(pick, n[pick])}`);
-      $('#ship-caption').textContent = plural(ship.dataset.caption, n.slice(0, todayIdx + 1).reduce((a, x) => a + x, 0));
-      $('#ship-commits').replaceChildren(...(src === 'gitlab'
-        ? [node('div', 'ship-note', ship.dataset.private)]
-        : commits().slice(0, 2).map(c => {
-          const a = node('a', 'ship-commit');
-          a.href = c.url;
-          a.target = '_blank';
-          a.rel = 'noopener';
-          a.dataset.track = 'shipping-commit';
-          a.dataset.trackRepo = c.repo;
-          a.append(node('span', 'ship-src', 'GitHub'), node('span', 'ship-msg', c.msg), node('span', 'ship-meta', `${c.repo} · ${timeAgo(c.at)}`));
-          return a;
-        })));
-    };
-    $$('.seg-btn', ship).forEach(btn => btn.addEventListener('click', () => {
-      src = btn.dataset.src;
-      $$('.seg-btn', ship).forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-      render();
-    }));
-    render();
-    ship.hidden = false;
-  }).catch(() => {});
+  });
+  let shelfPile = null;
+  const fillShelf = () => import('/pile.js').then(m => {
+    shelfPile = m.createPile(shelfBox);
+    shelfBox.classList.remove('waiting');
+    things.forEach(thing => thing.remove());
+    things.forEach((thing, i) => setTimeout(() => shelfPile.drop(thing), i * 130));
+  }).catch(() => shelfBox.classList.remove('waiting'));
+  $('#shelf-shake').hidden = calm;
+  $('#shelf-shake').addEventListener('click', () => { if (shelfPile) shelfPile.jolt(2.1); });
+  if (!calm && 'IntersectionObserver' in window) {
+    shelfBox.classList.add('waiting');
+    const near = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      near.disconnect();
+      fillShelf();
+    }, { threshold: .35 });
+    near.observe(shelfBox);
+  }
 
   // Dock: highlight the section in the middle of the viewport. Reaching a section for the
   // first time also counts as a section-view, which shows how far down people read.

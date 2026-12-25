@@ -1,14 +1,12 @@
 // The site's API. Files in public/ are served before this Worker runs, so it only sees requests
-// that matched no file: the forms (/api/pitch, /api/follow), the Shipping widget (/api/shipping)
-// and 404s.
-import { shipping } from './shipping.js';
+// that matched no file: the forms (/api/pitch, /api/follow, /api/test) and 404s.
 
-// Both forms email Mikalai through Cloudflare Email Routing; the EMAIL binding in wrangler.jsonc
+// The forms email Mikalai through Cloudflare Email Routing; the EMAIL binding in wrangler.jsonc
 // can only ever send to his address.
 const TO = 'dudko.mikalai@gmail.com';
 const FROM = { email: 'forms@dudko.me', name: 'dudko.me' };
 const PITCH_TYPES = ['problem', 'idea', 'collab', 'coffee'];
-const TOPICS = { log: 'Weekly build log', fails: 'Fuckup stories', pm: 'PM insights' };
+const TOPICS = { next: 'Something new', log: 'Weekly build log', fails: 'Fuckup stories', pm: 'PM insights' };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const json = (status, data) => Response.json(data, { status });
@@ -48,12 +46,24 @@ const follow = (env, data, page) => {
   });
 };
 
-const ROUTES = { '/api/pitch': pitch, '/api/follow': follow };
+// Testers for the new project: someone who wants to try it, or an offer to introduce someone who would.
+const test = (env, data, page) => {
+  const contact = str(data.contact, 200);
+  const who = str(data.who, 500);
+  const refer = data.kind === 'refer';
+  if (contact.length < 3 || (refer && who.length < 2)) return json(400, { error: 'invalid' });
+  return send(env, {
+    subject: refer ? `Tester intro from ${oneLine(contact)}` : `Wants to test: ${oneLine(contact)}`,
+    text: `${refer ? `${contact} knows someone who would test it: ${who}` : `${contact} wants to test it.`}\n\nSent from ${page}`,
+    replyTo: EMAIL_RE.test(contact) ? contact : undefined,
+  });
+};
+
+const ROUTES = { '/api/pitch': pitch, '/api/follow': follow, '/api/test': test };
 
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === '/api/shipping') return shipping(request, ctx);
     const route = ROUTES[url.pathname];
     if (!route) return new Response('Not found', { status: 404 });
     if (request.method !== 'POST') return json(405, { error: 'method_not_allowed' });

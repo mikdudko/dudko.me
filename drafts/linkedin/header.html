@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Source of the LinkedIn header (header.png) and of the site's link previews (public/assets/og.jpg, og-ru.jpg), in the look of
+     the "something is coming" card on the page. Open it at 1584x396 for the header, or at 1200x630 with #og or
+     #og-ru for the previews, and take a screenshot. On LinkedIn the profile photo covers the bottom left: up to x 370 on a computer
+     and about x 560 on a phone, so nothing sits there. -->
+<html lang="en">
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=block">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 100vw; height: 100vh; overflow: hidden; background: #0B0B0A; }
+  .card { position: relative; width: 100%; height: 100%; color: #fff; font-family: 'Inter', sans-serif; }
+  .glow { position: absolute; left: 1340px; top: 50%; width: 1240px; height: 1240px; margin: -620px 0 0 -620px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255, 229, 0, .36), rgba(255, 229, 0, .1) 52%, rgba(255, 229, 0, 0)); }
+  h1 { position: absolute; left: 604px; top: 30px; font-size: 118px; font-weight: 700; line-height: .98; letter-spacing: -.05em; }
+  p { position: absolute; left: 609px; top: 310px; display: flex; align-items: center; gap: 16px; font-size: 36px; font-weight: 500; line-height: 1; letter-spacing: -.02em; color: rgba(255, 255, 255, .86); }
+  p b { font-weight: 600; color: #FFE500; }
+  p svg { width: 62px; fill: none; stroke: #FFE500; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+  .cap { position: absolute; left: 1262px; top: 58px; height: 280px; overflow: visible; }
+  .voice { position: absolute; left: 0; top: 0; width: 560px; }
+  .og .voice { display: none; }
+  .og h1 { left: 76px; top: 160px; font-size: 128px; }
+  .og p { left: 82px; top: 462px; font-size: 40px; }
+  .og .cap { left: 868px; top: 126px; height: 372px; }
+  .og .glow { left: 990px; }
+</style>
+<div class="card" id="card">
+  <div class="glow"></div>
+  <h1>something<br>is coming.</h1>
+  <p>follow the ride <svg viewBox="0 0 64 26"><path d="M2 15C18 7 38 7 58 13M49 3l10 10-11 9"/></svg> <b>dudko.me</b></p>
+  <svg class="voice" viewBox="0 0 560 232" fill="#fff"><rect x="56" y="108" width="8" height="16" rx="4" opacity="0.09"/><rect x="72" y="91" width="8" height="50" rx="4" opacity="0.10"/><rect x="88" y="81" width="8" height="69" rx="4" opacity="0.11"/><rect x="104" y="78" width="8" height="76" rx="4" opacity="0.13"/><rect x="120" y="82" width="8" height="68" rx="4" opacity="0.14"/><rect x="136" y="106" width="8" height="20" rx="4" opacity="0.15"/><rect x="152" y="84" width="8" height="64" rx="4" opacity="0.17"/><rect x="168" y="78" width="8" height="77" rx="4" opacity="0.18"/><rect x="184" y="82" width="8" height="67" rx="4" opacity="0.19"/><rect x="200" y="86" width="8" height="59" rx="4" opacity="0.21"/><rect x="216" y="105" width="8" height="21" rx="4" opacity="0.22"/><rect x="232" y="95" width="8" height="41" rx="4" opacity="0.23"/><rect x="248" y="96" width="8" height="41" rx="4" opacity="0.25"/><rect x="264" y="93" width="8" height="46" rx="4" opacity="0.26"/><rect x="280" y="84" width="8" height="63" rx="4" opacity="0.25"/><rect x="296" y="102" width="8" height="27" rx="4" opacity="0.23"/><rect x="312" y="85" width="8" height="62" rx="4" opacity="0.22"/><rect x="328" y="73" width="8" height="85" rx="4" opacity="0.21"/><rect x="344" y="75" width="8" height="82" rx="4" opacity="0.19"/><rect x="360" y="76" width="8" height="81" rx="4" opacity="0.18"/><rect x="376" y="100" width="8" height="32" rx="4" opacity="0.17"/><rect x="392" y="89" width="8" height="55" rx="4" opacity="0.15"/><rect x="408" y="82" width="8" height="67" rx="4" opacity="0.14"/><rect x="424" y="92" width="8" height="49" rx="4" opacity="0.13"/><rect x="440" y="93" width="8" height="46" rx="4" opacity="0.11"/><rect x="456" y="105" width="8" height="23" rx="4" opacity="0.10"/><rect x="472" y="100" width="8" height="32" rx="4" opacity="0.09"/><rect x="488" y="92" width="8" height="48" rx="4" opacity="0.07"/><rect x="504" y="89" width="8" height="54" rx="4" opacity="0.06"/><rect x="520" y="86" width="8" height="61" rx="4" opacity="0.05"/></svg>
+  <svg class="cap" viewBox="0 0 52.39 72.75">
+    <g transform="translate(3.1 6.4) rotate(3 31 47)"><path d="M12.06 45.05L21.06 63.48A16.5 16.5 0 0 0 50.72 49.02L41.73 30.58Z" fill="#fff"/><path d="M37.35 40.43L42.94 51.89" fill="none" stroke="#D3D0C8" stroke-width="4.95" stroke-linecap="round"/></g>
+    <g fill="none" stroke="#FFE500" stroke-width="2.1" stroke-linecap="round"><path d="M7 43.8L1.5 46.5M45.4 29L50.9 26.3M4.6 35.8L-1.5 35.2M47.8 37L53.9 37.6"/></g>
+    <g transform="translate(-3.1 -6.4) rotate(-3 21 25)"><path d="M10.66 42.17L1.67 23.73A16.5 16.5 0 0 1 31.33 9.27L40.32 27.7Z" fill="#FFE500"/><path d="M24.28 13.62L29.87 25.09" fill="none" stroke="#fff" stroke-width="4.95" stroke-linecap="round"/></g>
+  </svg>
+</div>
+<script>
+  if (location.hash.startsWith('#og')) document.getElementById('card').classList.add('og');
+  if (location.hash === '#og-ru') {
+    document.querySelector('h1').innerHTML = 'скоро кое-что<br>будет.';
+    document.querySelector('h1').style.fontSize = '104px';
+    document.querySelector('p').firstChild.data = 'следи за процессом ';
+    document.querySelector('p').style.fontSize = '36px';
+  }
+</script>
+</html>
