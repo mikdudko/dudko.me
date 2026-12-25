@@ -41,20 +41,34 @@ Text is written in small letters. Only names (people, places, companies, product
 
 ## Analytics
 
-`depth.js` sends the same events to two places:
+`depth.js` sends the same events to two places. Both count everyone, and neither stores anything in the visitor's browser, so there's no cookie question to ask:
 
-- **Umami Cloud** counts everyone. It sets no cookies, so there's nothing to ask. Dashboard at cloud.umami.is.
-- **Google Analytics** counts only visitors who say yes in the cookie card, because it does set cookies and in the EU that needs a yes first. So its numbers are always lower than Umami's. Property "dudko.me" in the "Nodly" account, measurement ID `G-48ZSLQDF1J`.
+- **PostHog** is the main one: where visitors come from, what they do, funnels, heatmaps. EU region, project "Default project" (417678), at eu.posthog.com.
+- **Umami Cloud** is a simple second count, at cloud.umami.is.
 
-The Google tag (`GTM-P8QS2G75`) is in the head of both pages, but it starts locked: before a yes it sets no cookies and sends nothing about the visit. `depth.js` opens the lock and has to run before the tag, so keep the scripts in that order, and never paste the tag without the lines above it. A no, or a browser that sends Global Privacy Control, keeps it locked, and "cookies" in the footer asks again.
+PostHog runs in cookieless mode. That needs "Enable cookieless tracking" in its project settings (Settings > Project > Web analytics): switched off, PostHog accepts every event and throws it away. It works out who is who from a code that changes every day, so someone who comes back tomorrow counts as a new person, and there are no countries, only time zones. Recordings, surveys and automatic click capture are off. The token in `depth.js` is public by design: it can only send events.
 
-The Google tag has its own settings (Admin > Data streams > Configure tag settings, then Submit), and they win over anything written in the page: 13-month cookies, no automatic events, no user-provided data. Google signals, ads personalization and granular location are off in the property, and data is kept for 14 months. If any of that changes, change the text in the cookie card too.
+Both count only on dudko.me and www.dudko.me, so local previews stay out. To leave your own visits out of both, run `localStorage.setItem('umami.disabled', 1)` once in each browser you use. To see what PostHog sends, open the site with `?__posthog_debug=true` and look at the browser console.
 
-Both count only on dudko.me and www.dudko.me, so local previews stay out. To leave your own visits out of both, run `localStorage.setItem('umami.disabled', 1)` once in each browser you use. To watch your own events arrive in Google's DebugView, run `localStorage.setItem('md-debug', 1)`, reload and say yes in the card. It works on a local preview too, but only in a normal browser: Google drops automated ones as bots. The property's developer traffic filter keeps those events out of the reports, apart from the page view itself.
+### Where visitors come from
+
+PostHog reads the site that sent the visitor and any `utm_` tags in the link, and sorts them into channels: Organic Search, Organic Social, AI, Referral, Direct. What people typed into Google isn't in there, only in Search Console.
+
+Apps often hide where a visitor came from, and those visits land in Direct. So tag every link you post yourself:
+
+`https://dudko.me/?utm_source=linkedin&utm_medium=social&utm_campaign=name-of-the-post`
+
+- `utm_source`: where it's posted (`linkedin`, `telegram`, `instagram`, `x`, `newsletter`)
+- `utm_medium`: `social`, or `email` for letters
+- `utm_campaign`: which post or place (`profile` for the link in your bio)
+
+A link to a card keeps its `#` at the very end: `https://dudko.me/?utm_source=linkedin&utm_medium=social&utm_campaign=teaser#next`. Write tags in small letters, always the same way: `LinkedIn` and `linkedin` count as two sources. Don't tag links inside the site.
+
+The dashboard is "dudko.me: where people come from". It leaves out visits whose first address contains `setup-test`, so to test something on the live site, open `https://dudko.me/?setup-test=1`. New events can take a few minutes to show up.
 
 ### How deep people look
 
-Three steps, each sent once per visit. Each one includes the ones before it, so they read as a funnel. In Google Analytics it's Explore > "how deep people go".
+Three steps, each sent once per visit. Each one includes the ones before it, so they read as a funnel.
 
 | Event | Means |
 |---|---|
@@ -77,7 +91,6 @@ To track a click, give the element `data-track="event-name"` and, if useful, `da
 | `object-used` | an interactive object is tried for the first time | `object`, `n` objects so far |
 | `page-leave` | they leave or switch tabs; carries only what's new since the last one, so the totals add up | `section`, `active_seconds`, `objects_used` |
 | `lead` | any form is sent | `form=test\|pitch\|follow`, `kind` |
-| `cookie-answer` | an answer in the cookie card (a no goes only to Umami) | `result=yes\|no` |
 | `dock` | a click in the bottom dock | `to` |
 | `explore` | the hero's "Explore the journey" link | |
 | `lang-switch` | the EN/RU switch | `to` |
@@ -104,9 +117,9 @@ To track a click, give the element `data-track="event-name"` and, if useful, `da
 | `copy-email`, `contact`, `social`, `nodly-link`, `project-link` | contact links, links out, and links to the Nodly card | `where`, `via`, `to` |
 | `outbound` | any other link leaving the site | `to` |
 
-Useful funnels in Umami: `depth-looked` → `depth-explored` → `depth-deep` → `lead`, `section-view` (journey) → `pitch-start` → `pitch-send` (sent), and `section-view` (life) → `follow-start` → `follow-email` (sent).
+Useful funnels: `depth-looked` → `depth-explored` → `depth-deep` → `lead`, `section-view` (journey) → `pitch-start` → `pitch-send` (sent), and `section-view` (life) → `follow-start` → `follow-email` (sent).
 
-In Google the names use underscores, `lead` is `generate_lead`, and the properties are folded into the few registered there (Admin > Custom definitions): `item`, `choice`, `place`, `number`, `section`, `result`, `percent`, `seconds`, `page_lang`. The map is `DETAIL` in `depth.js`: a new property needs a line there, or its own definition. `generate_lead` and `depth_deep` are the key events.
+PostHog adds two of its own: `$pageview` (the page, with the source of the visit) and `$pageleave`.
 
 ## Google Search
 

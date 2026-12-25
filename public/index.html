@@ -29,18 +29,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=ads_click,arrow_downward,arrow_outward,edit_note,expand_more,favorite,groups,mail,notifications_active,person,person_add,photo_library,play_arrow,route,stop,waving_hand,widgets&display=block">
 <link rel="stylesheet" href="/styles.css">
-<!-- Google tag. It starts locked (the ga-disable and consent lines): no cookies and nothing sent before a yes in the cookie
-     card. depth.js opens the lock and has to run before the tag, so keep them in this order. -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  window['ga-disable-G-48ZSLQDF1J'] = true;
-  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
-  gtag('js', new Date());
-</script>
 <script src="/depth.js" defer></script>
 <script src="/app.js" defer></script>
-<script defer src="https://www.googletagmanager.com/gtm.js?id=GTM-P8QS2G75"></script>
 <script async src="https://cloud.umami.is/script.js" data-website-id="1bc620e0-6fc7-48b4-adb7-c1d7dbf7d1a9" data-domains="dudko.me,www.dudko.me"></script>
 </head>
 <body>
@@ -650,22 +640,12 @@
   </div>
   <footer class="footer">
     <span>Mikalai Dudko · Warsaw · 2026</span>
-    <button type="button" class="foot-btn" id="ask-again">cookies</button>
     <span>this site is also an MVP. <button type="button" class="egg" data-egg="5" aria-label="A hidden capsule. Pick it up"><img src="/assets/capsule.svg" alt=""></button></span>
   </footer>
 </section>
 </main>
 
 <div class="eggs" id="eggs" role="status" hidden data-more="{n} of {total} found. keep looking" data-all="all {total}! we need to have a coffee"><img src="/assets/capsule-on-ink.svg" alt=""><span id="eggs-text"></span><a href="#pitch-form" id="eggs-go" data-track="eggs-coffee" hidden>let's do it</a></div>
-
-<div class="ask" id="ask" role="region" aria-label="cookies" hidden>
-  <p>can I count your visit with Google Analytics? it sets cookies and shows me what people like here. if not, everything works the same.</p>
-  <details><summary>what exactly?</summary><p>if yes: which parts you see and tap, how long you stay, where you came from, your country and type of device. Google keeps it for 14 months, and the cookies live up to 13. no ads, and nothing you type (<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses it</a>). if no: Umami still counts visits and taps, without any cookies. you can change your mind with "cookies" at the bottom of the page.</p></details>
-  <div class="ask-row">
-    <button type="button" data-answer="yes">yes, count me</button>
-    <button type="button" data-answer="no">no, thanks</button>
-  </div>
-</div>
 
 <nav class="dock" aria-label="Site">
   <a href="#me" data-track="dock" data-track-to="me" aria-current="true"><span class="ms" aria-hidden="true">person</span><span>me</span></a>

@@ -1,23 +1,15 @@
-// Counts what people do on the page and how deep they look into it. It goes to two places:
-// - Umami, always. It sets no cookies.
-// - Google Analytics, only after a yes in the cookie card, because it does set them. Its tag is in the head of the page
-//   but starts silent: until someone answers it stores and sends nothing, and what happened so far waits in memory.
-//   A no throws it away.
+// Counts what people do on the page and how deep they look into it. It goes to two places, PostHog and Umami, and neither
+// one stores anything in the visitor's browser, so there's no cookie question to ask.
 // Links and buttons opt in with data-track="event-name" plus data-track-<detail>="value"; app.js calls track() for
 // the rest. Depth itself (scrolling, time, sections, how many of the interactive objects were tried) is worked out
 // here. If this file is blocked, app.js just doesn't count anything.
 (() => {
-  const GA_ID = 'G-48ZSLQDF1J';
-  const TAG_ID = 'GTM-P8QS2G75';
-  const ANSWER_KEY = 'md-cookies';
+  // The project token is public by design: it can only send events, never read them.
+  const POSTHOG = { token: 'phc_xr4JQoJK78rQYnqi6TbJVSgtrFeZw4HF3hUBfqKdPKtW', api: 'https://eu.i.posthog.com', script: 'https://eu-assets.i.posthog.com/static/array.js' };
   const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const lang = document.documentElement.lang;
-  const stored = key => { try { return localStorage.getItem(key); } catch (e) { return null; } };
-  // The same switch leaves your own visits out of both: localStorage.setItem('umami.disabled', 1)
-  const optedOut = Boolean(stored('umami.disabled'));
-  // localStorage.setItem('md-debug', 1) marks your events for DebugView in Google Analytics, on any address.
-  const debug = Boolean(stored('md-debug'));
+  // Leaves your own visits out of both: localStorage.setItem('umami.disabled', 1)
+  const optedOut = (() => { try { return Boolean(localStorage.getItem('umami.disabled')); } catch (e) { return false; } })();
   const live = /^(www\.)?dudko\.me$/.test(location.hostname);
 
   // Umami's script loads on its own time, so what happens before that waits for it.
@@ -37,50 +29,43 @@
     }, 500);
   });
 
-  // Google wants names with underscores, and gets a few shared details instead of a different one for every event:
-  // these are the ones registered in the property (Admin > Custom definitions).
-  const DETAIL = {
-    card: 'item', block: 'item', object: 'item', form: 'item', to: 'item', via: 'item',
-    type: 'choice', kind: 'choice', topics: 'choice', where: 'place', from: 'place',
-    n: 'number', features: 'number', lang: 'page_lang',
+  // PostHog also counts the page itself, with where the visitor came from: the site that sent them and any utm_ tags in the
+  // link. It works out who is who on its own servers, from a code that changes every day, so someone who comes back
+  // tomorrow is a new person. What happens before its script arrives waits here. If it's blocked, nothing is kept.
+  let queue = [];
+  let posthogRuns = false;
+  // Leaving can close the page at once, so that event can't wait for the next batch.
+  const LEAVING = { send_instantly: true, transport: 'sendBeacon' };
+  const toPostHog = (name, details) => {
+    if (posthogRuns) window.posthog.capture(name, details, name === 'page-leave' ? LEAVING : undefined);
+    else if (queue) queue.push([name, details]);
   };
-  const dataLayer = window.dataLayer = window.dataLayer || [];
-  function gtag() { dataLayer.push(arguments); }
-  let google = 'waiting'; // for an answer; then 'on' or 'off'
-  let held = [];
-  const toGoogle = (name, details) => {
-    const own = debug ? { debug_mode: true } : {};
-    Object.keys(details).forEach(key => { own[DETAIL[key] || key] = details[key]; });
-    gtag('event', name === 'lead' ? 'generate_lead' : name.replace(/-/g, '_'), own);
-  };
-  // The tag starts locked in the head of the page. It runs after this file, so for someone who said yes earlier the lock
-  // is open before the tag looks at it. Once the tag is running, it has to be told.
-  const tagRuns = () => Boolean(window.google_tag_manager && window.google_tag_manager[TAG_ID]);
-  const allowGoogle = allowed => {
-    const consent = { analytics_storage: allowed ? 'granted' : 'denied' };
-    window[`ga-disable-${GA_ID}`] = !allowed;
-    if (tagRuns()) gtag('consent', 'update', consent);
-    else dataLayer.filter(c => c[0] === 'consent' && c[1] === 'default').forEach(c => Object.assign(c[2], consent));
-  };
-  const stopGoogle = () => {
-    if (google === 'on') allowGoogle(false);
-    google = 'off';
-    held = [];
-    document.cookie.split('; ').map(c => c.split('=')[0]).filter(name => name.startsWith('_ga')).forEach(name => {
-      ['', '; domain=.dudko.me'].forEach(domain => { document.cookie = `${name}=; Max-Age=0; path=/${domain}`; });
-    });
-  };
-  let pageCounted = false;
-  const startGoogle = () => {
-    if (optedOut || (!live && !debug)) { stopGoogle(); return; }
-    google = 'on';
-    allowGoogle(true);
-    // The tag counts the page itself when it starts. If it was still locked then, the page is counted from here.
-    if (tagRuns() && !pageCounted) toGoogle('page_view', {});
-    pageCounted = true;
-    held.forEach(event => toGoogle(...event));
-    held = [];
-  };
+  if (live && !optedOut) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    script.src = POSTHOG.script;
+    script.onload = () => {
+      window.posthog.init(POSTHOG.token, {
+        api_host: POSTHOG.api,
+        defaults: '2026-08-30',
+        cookieless_mode: 'always', // needs "Enable cookieless tracking" in the project's settings, or every event is dropped
+        person_profiles: 'never',
+        autocapture: false, // the clicks that matter have names already (data-track)
+        capture_heatmaps: true,
+        capture_dead_clicks: false,
+        disable_capture_url_hashes: false, // keep #nodly and the like, to see which card a shared link opened
+        disable_session_recording: true,
+        disable_surveys: true,
+        advanced_disable_flags: true,
+      });
+      posthogRuns = true;
+      queue.forEach(event => toPostHog(...event));
+      queue = null;
+    };
+    script.onerror = () => { queue = null; };
+    document.head.appendChild(script);
+  } else queue = null;
 
   // ---- depth
 
@@ -136,8 +121,7 @@
     const details = { lang, ...data };
     try {
       toUmami(name, details);
-      if (google === 'on') toGoogle(name, details);
-      else if (google === 'waiting') held.push([name, details]);
+      toPostHog(name, details);
     } catch (e) {}
     noteDepth(name, data);
   };
@@ -229,35 +213,4 @@
   };
   document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });
   window.addEventListener('pagehide', leave);
-
-  // ---- the cookie card: asked once per browser, a yes and a no weigh the same, and "cookies" in the footer asks again
-  const card = $('#ask');
-  const again = $('#ask-again');
-  const known = stored(ANSWER_KEY);
-  let reopened = false;
-  const mark = value => $$('[data-answer]', card).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.answer === value)));
-  const answer = value => {
-    try { localStorage.setItem(ANSWER_KEY, value); } catch (e) {}
-    mark(value);
-    card.hidden = true;
-    if (reopened) again.focus({ preventScroll: true });
-    if (value === 'yes') startGoogle();
-    else stopGoogle();
-    // Umami hears about a no as well, so it's clear what share of visitors Google Analytics never shows.
-    track('cookie-answer', { result: value });
-  };
-  if (optedOut || navigator.globalPrivacyControl) stopGoogle(); // the browser already said no
-  else if (known === 'yes') startGoogle();
-  else if (known === 'no') stopGoogle();
-  else window.addEventListener('load', () => setTimeout(() => { if (google === 'waiting') card.hidden = false; }, 2500));
-  if (known) mark(known);
-  card.addEventListener('click', e => {
-    const button = e.target.closest('[data-answer]');
-    if (button) answer(button.dataset.answer);
-  });
-  again.addEventListener('click', () => {
-    reopened = true;
-    card.hidden = false;
-    $('[data-answer]', card).focus();
-  });
 })();
