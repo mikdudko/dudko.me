@@ -106,6 +106,7 @@
     openCard(slot, !instant);
     if (instant) to.scrollIntoView({ behavior: 'instant', block: 'start' });
     else setTimeout(() => to.scrollIntoView({ behavior: 'smooth', block: 'start' }), narrow ? 460 : 60);
+    return to;
   };
   slots.forEach(slot => slot.firstElementChild.addEventListener('click', () => {
     if (window.innerWidth < 900) showCard(slot);
@@ -116,8 +117,7 @@
   const goTo = (hash, instant) => {
     const target = hash.length > 1 && document.getElementById(hash.slice(1));
     const slot = slots.find(s => '#' + s.dataset.hash === hash) || (target && slots.find(s => articleOf(s).contains(target)));
-    if (slot) showCard(slot, target, instant);
-    return Boolean(slot);
+    return slot ? showCard(slot, target, instant) : null;
   };
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
@@ -126,7 +126,17 @@
     history.pushState(null, '', a.getAttribute('href'));
   });
   window.addEventListener('hashchange', () => goTo(location.hash));
-  window.addEventListener('load', () => goTo(location.hash, true));
+  // On a slow connection the fonts arrive after that and push everything around, so someone coming from a link
+  // is held on their card until the page settles or they do something.
+  window.addEventListener('load', () => {
+    const to = goTo(location.hash, true);
+    if (!to || !('ResizeObserver' in window)) return;
+    const hold = new ResizeObserver(() => to.scrollIntoView({ behavior: 'instant', block: 'start' }));
+    const letGo = () => hold.disconnect();
+    hold.observe(document.body);
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, letGo, { once: true, passive: true }));
+    setTimeout(letGo, 6000);
+  });
   markLane();
   let fitQueued = false;
   window.addEventListener('resize', () => {
