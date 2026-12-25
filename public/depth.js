@@ -1,12 +1,14 @@
 // Counts what people do on the page and how deep they look into it. It goes to two places:
 // - Umami, always. It sets no cookies.
-// - Google Analytics, only after a yes in the cookie card, because it does set them. Until someone answers,
-//   nothing from Google loads and what happened so far waits in memory; a no throws it away.
+// - Google Analytics, only after a yes in the cookie card, because it does set them. Its tag is in the head of the page
+//   but starts silent: until someone answers it stores and sends nothing, and what happened so far waits in memory.
+//   A no throws it away.
 // Links and buttons opt in with data-track="event-name" plus data-track-<detail>="value"; app.js calls track() for
 // the rest. Depth itself (scrolling, time, sections, how many of the interactive objects were tried) is worked out
 // here. If this file is blocked, app.js just doesn't count anything.
 (() => {
   const GA_ID = 'G-48ZSLQDF1J';
+  const TAG_ID = 'GTM-P8QS2G75';
   const ANSWER_KEY = 'md-cookies';
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -51,29 +53,31 @@
     Object.keys(details).forEach(key => { own[DETAIL[key] || key] = details[key]; });
     gtag('event', name === 'lead' ? 'generate_lead' : name.replace(/-/g, '_'), own);
   };
+  // The tag starts locked in the head of the page. It runs after this file, so for someone who said yes earlier the lock
+  // is open before the tag looks at it. Once the tag is running, it has to be told.
+  const tagRuns = () => Boolean(window.google_tag_manager && window.google_tag_manager[TAG_ID]);
+  const allowGoogle = allowed => {
+    const consent = { analytics_storage: allowed ? 'granted' : 'denied' };
+    window[`ga-disable-${GA_ID}`] = !allowed;
+    if (tagRuns()) gtag('consent', 'update', consent);
+    else dataLayer.filter(c => c[0] === 'consent' && c[1] === 'default').forEach(c => Object.assign(c[2], consent));
+  };
   const stopGoogle = () => {
+    if (google === 'on') allowGoogle(false);
     google = 'off';
     held = [];
-    window[`ga-disable-${GA_ID}`] = true;
     document.cookie.split('; ').map(c => c.split('=')[0]).filter(name => name.startsWith('_ga')).forEach(name => {
       ['', '; domain=.dudko.me'].forEach(domain => { document.cookie = `${name}=; Max-Age=0; path=/${domain}`; });
     });
   };
+  let pageCounted = false;
   const startGoogle = () => {
     if (optedOut || (!live && !debug)) { stopGoogle(); return; }
     google = 'on';
-    window[`ga-disable-${GA_ID}`] = false;
-    if (!$('script[src*="googletagmanager"]')) {
-      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
-      gtag('js', new Date());
-      // Options here would be ignored: the tag's own settings win (Google Analytics > Admin > Data streams > Configure
-      // tag settings). That's where the cookies are cut to 13 months and everything Google collects by itself is off.
-      gtag('config', GA_ID);
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-      document.head.appendChild(script);
-    }
+    allowGoogle(true);
+    // The tag counts the page itself when it starts. If it was still locked then, the page is counted from here.
+    if (tagRuns() && !pageCounted) toGoogle('page_view', {});
+    pageCounted = true;
     held.forEach(event => toGoogle(...event));
     held = [];
   };
